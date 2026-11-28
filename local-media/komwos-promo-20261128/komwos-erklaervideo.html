@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Κόμβος Δημοκρατίας — Η Δημοκρατία στα χέρια σου</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a0a2e;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .slideshow {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .slide.active { opacity: 1; }
+
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .subtitle-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(26, 10, 46, 0.95) 40%);
+    padding: 60px 40px 36px;
+    text-align: center;
+  }
+
+  .subtitle-text {
+    color: #fff;
+    font-size: clamp(18px, 2.8vw, 32px);
+    font-weight: 500;
+    line-height: 1.5;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    letter-spacing: 0.02em;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .subtitle-text.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .subtitle-text .highlight {
+    color: #c8a2ff;
+    font-weight: 700;
+  }
+
+  .subtitle-text .url {
+    color: #7dd3fc;
+    font-weight: 700;
+    font-size: 1.15em;
+  }
+
+  .progress-bar {
+    position: absolute;
+    top: 0; left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #7c3aed, #3b82f6, #ef4444);
+    transition: width 0.3s linear;
+    z-index: 10;
+  }
+
+  .controls {
+    position: absolute;
+    bottom: 12px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 20;
+  }
+
+  .controls button {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    backdrop-filter: blur(6px);
+    transition: background 0.2s;
+  }
+
+  .controls button:hover { background: rgba(255,255,255,0.3); }
+
+  .audio-hint {
+    position: absolute;
+    top: 16px; right: 20px;
+    background: rgba(124, 58, 237, 0.85);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    z-index: 20;
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .audio-hint.show { opacity: 1; }
+
+  .scene-dots {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 20;
+  }
+
+  .scene-dots .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transition: background 0.3s, transform 0.3s;
+    cursor: pointer;
+  }
+
+  .scene-dots .dot.active {
+    background: #c8a2ff;
+    transform: scale(1.3);
+  }
+
+</style>
+</head>
+<body>
+
+<div class="slideshow" id="slideshow">
+  <div class="progress-bar" id="progress"></div>
+
+  <div class="slide active" data-scene="0">
+    <img src="scene1-greece-network.png" alt="Χάρτης Ελλάδας με φωτεινούς κόμβους — δίκτυο ψηφιακής δημοκρατίας">
+  </div>
+
+  <div class="slide" data-scene="1">
+    <img src="scene2-citizens-collaborating.png" alt="Πολίτες συνεργάζονται ψηφιακά σε καφενεία και πλατείες">
+  </div>
+
+  <div class="slide" data-scene="2">
+    <img src="scene3-owl-branding.png" alt="Κουκουβάγια σύμβολο — Κόμβος Δημοκρατίας — komwos.gr">
+  </div>
+
+  <div class="subtitle-bar">
+    <div class="subtitle-text" id="subtitle"></div>
+  </div>
+
+  <div class="scene-dots">
+    <div class="dot active" data-goto="0"></div>
+    <div class="dot" data-goto="1"></div>
+    <div class="dot" data-goto="2"></div>
+  </div>
+
+  <div class="controls">
+    <button id="btnPrev" title="Προηγούμενο">◀</button>
+    <button id="btnPlay" title="Αναπαραγωγή / Παύση">▶</button>
+    <button id="btnNext" title="Επόμενο">▶</button>
+  </div>
+
+  <div class="audio-hint" id="audioHint">🔊 Ενεργοποίηση ήχου</div>
+</div>
+
+<script>
+const subtitles = [
+  [
+    { time: 0,    text: '<span class="highlight">Κόμβος Δημοκρατίας.</span>' },
+    { time: 2000, text: 'Η ψηφιακή πλατφόρμα που φέρνει<br>τη δημοκρατία στα χέρια κάθε πολίτη.' },
+  ],
+  [
+    { time: 0,    text: 'Δεκατρείς περιφέρειες, πενήντα τέσσερις νομοί,<br><span class="highlight">μία ενωμένη φωνή.</span>' },
+    { time: 3000, text: 'Ψηφιακή κυριαρχία. Ασφαλής ψηφοφορία.' },
+  ],
+  [
+    { time: 0,    text: '<span class="highlight">Συμμετοχική δημοκρατία.</span>' },
+    { time: 2500, text: '<span class="url">komwos.gr</span><br><span class="highlight">Η Δημοκρατία στα χέρια σου.</span>' },
+  ]
+];
+
+const SCENE_DURATION = 7000;
+let current = 0;
+let playing = true;
+let sceneTimer = null;
+let subtitleTimers = [];
+let startTime = 0;
+
+const slides = document.querySelectorAll('.slide');
+const dots   = document.querySelectorAll('.dot');
+const sub    = document.getElementById('subtitle');
+const prog   = document.getElementById('progress');
+const hint   = document.getElementById('audioHint');
+
+let audio = null;
+
+function tryLoadAudio() {
+  const a = new Audio('komwos-voiceover.mp3');
+  a.addEventListener('canplaythrough', () => { audio = a; }, { once: true });
+  a.addEventListener('error', () => { audio = null; });
+  a.load();
+}
+tryLoadAudio();
+
+function showScene(idx) {
+  subtitleTimers.forEach(t => clearTimeout(t));
+  subtitleTimers = [];
+  sub.classList.remove('visible');
+
+  current = idx;
+  slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+  dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+
+  startTime = Date.now();
+
+  subtitles[idx].forEach(entry => {
+    const t = setTimeout(() => {
+      sub.classList.remove('visible');
+      setTimeout(() => {
+        sub.innerHTML = entry.text;
+        sub.classList.add('visible');
+      }, 150);
+    }, entry.time);
+    subtitleTimers.push(t);
+  });
+}
+
+function nextScene() {
+  const next = (current + 1) % slides.length;
+  showScene(next);
+  if (next === 0 && audio) {
+    audio.currentTime = 0;
+    audio.play().catch(() => {});
+  }
+}
+
+function prevScene() {
+  showScene((current - 1 + slides.length) % slides.length);
+}
+
+function startAutoplay() {
+  stopAutoplay();
+  sceneTimer = setInterval(() => {
+    prog.style.width = '0%';
+    nextScene();
+  }, SCENE_DURATION);
+  animateProgress();
+}
+
+function stopAutoplay() {
+  clearInterval(sceneTimer);
+  sceneTimer = null;
+}
+
+function animateProgress() {
+  function tick() {
+    if (!playing) return;
+    const elapsed = (Date.now() - startTime) % SCENE_DURATION;
+    prog.style.width = (elapsed / SCENE_DURATION * 100) + '%';
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+document.getElementById('btnPlay').addEventListener('click', () => {
+  playing = !playing;
+  document.getElementById('btnPlay').textContent = playing ? '⏸' : '▶';
+  if (playing) {
+    startAutoplay();
+    if (audio) audio.play().catch(() => {});
+  } else {
+    stopAutoplay();
+    if (audio) audio.pause();
+  }
+});
+
+document.getElementById('btnNext').addEventListener('click', () => { nextScene(); startTime = Date.now(); });
+document.getElementById('btnPrev').addEventListener('click', () => { prevScene(); startTime = Date.now(); });
+
+dots.forEach(d => d.addEventListener('click', () => {
+  showScene(parseInt(d.dataset.goto));
+  startTime = Date.now();
+}));
+
+document.addEventListener('click', () => {
+  if (audio && audio.paused && playing) {
+    audio.play().catch(() => {});
+    hint.classList.remove('show');
+  }
+}, { once: true });
+
+showScene(0);
+startAutoplay();
+document.getElementById('btnPlay').textContent = '⏸';
+
+setTimeout(() => {
+  if (audio) {
+    hint.classList.add('show');
+    setTimeout(() => hint.classList.remove('show'), 4000);
+  }
+}, 1500);
+</script>
+
+</body>
+</html>
