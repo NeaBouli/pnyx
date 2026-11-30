@@ -48,7 +48,7 @@ async def test_app_version_direct_apk_url_points_to_file() -> None:
         "ekklesia-v1.0.38-vC67-DIRECT.apk"
     )
     assert not data["direct_apk_url"].endswith("/download/")
-    assert data["playstore_url"] == "https://play.google.com/apps/testing/ekklesia.gr"
+    assert data["playstore_url"] == "https://play.google.com/store/apps/details?id=ekklesia.gr"
     assert data["fdroid_url"] == "https://f-droid.org/packages/ekklesia.gr/"
 
 
@@ -90,7 +90,7 @@ async def test_legacy_version_download_url_matches_direct_apk_file() -> None:
         "ekklesia-v1.0.38-vC67-DIRECT.apk"
     )
     assert not data["downloadUrl"].endswith("/download/")
-    assert data["playStoreUrl"] == "https://play.google.com/apps/testing/ekklesia.gr"
+    assert data["playStoreUrl"] == "https://play.google.com/store/apps/details?id=ekklesia.gr"
 
 
 @pytest.mark.asyncio

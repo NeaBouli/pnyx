@@ -38,7 +38,7 @@ def test_faq_distribution_status():
                 for k, v in obj.items():
                     if k == "text" and isinstance(v, str):
                         # Reject old wrong status
-                        assert "pending" not in v.lower() or "Alpha 0.1" not in v, (
+                        assert not ("Google Play" in v and ("pending" in v.lower() or "εκκρεμεί" in v or "κλειστού Alpha" in v)), (
                             f"FAIL: JSON-LD still has 'pending' in distribution clause: {path}.{k}"
                         )
                     check_no_pending(v, f"{path}.{k}")
