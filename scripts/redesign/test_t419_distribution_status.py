@@ -4,7 +4,8 @@
 Offline regression over every public download link and status source. The
 single source for the Direct Android release is docs/download/APK_MANIFEST.md;
 every Direct version, versionCode, checksum and GitHub asset URL on a public
-surface must match it. Play is available in Closed Testing. F-Droid is an
+surface must match it. Play is publicly available in production (confirmed
+2026-11-30; no Closed Testing gate, no early-access label). F-Droid is an
 independent build cycle, so public surfaces state availability
 without pinning a version. The ekprosopos APK is linked only while the
 manifest marks it published, and the representative page must then show the
@@ -17,6 +18,8 @@ Run with:
 from __future__ import annotations
 
 import re
+import json
+from html import unescape
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -35,6 +38,7 @@ SURFACES = (
 )
 
 FDROID_URL = "https://f-droid.org/packages/ekklesia.gr/"
+PLAY_URL = "https://play.google.com/store/apps/details?id=ekklesia.gr"
 PLAY_TESTING_URL = "https://play.google.com/apps/testing/ekklesia.gr"
 DISCOURSE_HUB_IOS_URL = "https://apps.apple.com/app/discourse-hub/id1173672076"
 EKPROSOPOS_APK = "ekprosopos-latest.apk"
@@ -164,14 +168,29 @@ class FDroidStatusTest(unittest.TestCase):
 
 
 class PlayAndIOSStatusTest(unittest.TestCase):
-    def test_play_is_labelled_closed_testing(self) -> None:
-        for rel in SURFACES:
-            text = _read(rel)
-            self.assertNotRegex(text, r"(available|διαθέσιμ\w*) (on|στο) Google Play", rel)
-            self.assertNotIn("play.google.com/store/apps/details?id=ekklesia.gr", text, rel)
-        cards = [c for c in _collect("index.html").cards if c["href"] == PLAY_TESTING_URL]
+    def test_faq_json_ld_matches_visible_public_distribution(self) -> None:
+        text = _read("wiki/faq.html")
+        visible = re.search(r'data-el="(Η εφαρμογή iOS[^"<>]+)"', text)
+        self.assertIsNotNone(visible)
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+        answers = [q["acceptedAnswer"]["text"] for b in blocks
+                   for q in json.loads(b).get("mainEntity", [])]
+        answer = next(a for a in answers if "Google Play" in a)
+        self.assertEqual(unescape(visible.group(1)), answer)
+        self.assertIn("δημόσια", answer)
+
+    def test_play_is_labelled_publicly_available(self) -> None:
+        # The download card on the landing page is the authoritative status;
+        # the historical Closed Testing join link may still be mentioned in
+        # prose (e.g. llms.txt) for existing testers, kept separate from it.
+        cards = [c for c in _collect("index.html").cards if c["href"] == PLAY_URL]
         self.assertEqual(len(cards), 1)
-        self.assertIn("Κλειστή δοκιμή", " ".join(cards[0]["text"]))  # type: ignore[arg-type]
+        self.assertIn("Δημόσια διαθέσιμο", " ".join(cards[0]["text"]))  # type: ignore[arg-type]
+        self.assertNotIn("Κλειστή δοκιμή", " ".join(cards[0]["text"]))  # type: ignore[arg-type]
+        self.assertFalse(
+            [c for c in _collect("index.html").cards if c["href"] == PLAY_TESTING_URL],
+            "the landing page download card must link the public Play listing, not the testing link",
+        )
 
     def test_only_apple_link_is_discourse_hub(self) -> None:
         for rel in SURFACES:

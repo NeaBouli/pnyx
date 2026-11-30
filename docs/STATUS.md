@@ -1,6 +1,8 @@
 # Ekklesia.gr - Project Status
 
-## Current source and review checkpoint — 2026-09-28
+Current distribution status is recorded in [Current release](#current-release--2026-11-30). Older checkpoints below are historical.
+
+## Historical source and review checkpoint — 2026-09-28
 
 - Update 2026-10-02: #397 (EKA-22) is merged into `main` as `2f69954a`; no
   deployment or live change is implied. (The 2026-09-28 checkpoint below
@@ -260,16 +262,16 @@ completed its separately authorized bounded production gate on 2026-09-20.
 - Donation/recipient work was excluded from the current authorization and its
   existing state is unchanged.
 
-## Current release
+## Current release — 2026-11-30
 
 | Item | Status |
 |---|---|
 | Phase | Beta |
-| Android | v1.0.32 / versionCode 61 built, verified and published on GitHub |
+| Android | v1.0.38 / versionCode 67 published on GitHub and Google Play |
 | Direct APK | GitHub release asset and website/latest alias published and checksum-verified |
-| Google Play | vC61 active in Closed Testing Alpha; 8/12 opted-in testers, production inactive |
+| Google Play | v1.0.38 / vC67 publicly available in production; [public listing](https://play.google.com/store/apps/details?id=ekklesia.gr), verified 2026-11-30 |
 | iOS | Preparation only; no public build |
-| F-Droid | v1.0.32 public; ABI version codes 611-614, suggested version code 614 |
+| F-Droid | v1.0.38 public; independently built and signed, ABI version codes 671–674 |
 
 ## Verified product behavior
 

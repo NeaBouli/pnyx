@@ -7,8 +7,8 @@
       "source": "docs/index.html",
       "changefreq": "weekly",
       "priority": "1.0",
-      "lastmod": "2026-11-11",
-      "sha256": "4bfbc483dfb22dc5b64de02b35a3632ed70eced538e46c974cdd37446b1e1878"
+      "lastmod": "2026-11-30",
+      "sha256": "7355761edfd9fb50dc3f748b7d436b66e1be64a45c136d48e64bf0453a49cf0e"
     },
     {
       "loc": "/el/bills",
@@ -81,8 +81,8 @@
       "source": "docs/wiki/faq.html",
       "changefreq": "monthly",
       "priority": "0.9",
-      "lastmod": "2026-11-11",
-      "sha256": "03eb14a061fa2387c91faf29beb8804c15b7f5c6b166d2dab39a379a05fbc84e"
+      "lastmod": "2026-11-30",
+      "sha256": "7184a600bd341b734fe19991276ac8de254ed79e4a8eab7121dfa552c62c6e0a"
     },
     {
       "loc": "/wiki/whitepaper.html",
@@ -137,8 +137,8 @@
       "source": "docs/wiki/roadmap.html",
       "changefreq": "monthly",
       "priority": "0.7",
-      "lastmod": "2026-11-11",
-      "sha256": "c3d4607b9577256bf76bb9d5ccea51416cc6168f6c6552932fde8e814c221ae2"
+      "lastmod": "2026-11-29",
+      "sha256": "cc8ec3113d6bd886f9a089a8843898910fcee09b4f7671fe1f1d79fe3e2d505c"
     },
     {
       "loc": "/wiki/database.html",

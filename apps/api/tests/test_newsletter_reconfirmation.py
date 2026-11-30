@@ -12,7 +12,7 @@ from fastapi import FastAPI
 
 import main
 from routers import newsletter, newsletter_admin
-from services import newsletter_service, newsletter_lock
+from services import newsletter_service, newsletter_lock, newsletter_consent
 from services.newsletter_lock import NewsletterLockUnavailable
 from services.newsletter_consent import (
     CONFIRMED_KEY, SUPPRESSED_KEY, RECONFIRM_KEY, RECONFIRM_SECONDS,
@@ -126,6 +126,8 @@ def store(monkeypatch: pytest.MonkeyPatch) -> ReconfirmRedis:
     Clock.value = NOW
     monkeypatch.setattr(newsletter, "datetime", Clock)
     monkeypatch.setattr(newsletter_service, "datetime", Clock)
+    monkeypatch.setattr(newsletter_admin, "datetime", Clock)
+    monkeypatch.setattr(newsletter_consent, "datetime", Clock)
     monkeypatch.setattr(newsletter, "_get_redis", AsyncMock(return_value=redis))
     monkeypatch.setattr(newsletter, "LISTMONK_PW", "")
     monkeypatch.setattr(newsletter.secrets, "token_urlsafe", lambda _: TOKEN)

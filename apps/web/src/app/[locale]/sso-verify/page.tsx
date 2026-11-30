@@ -316,14 +316,14 @@ function SSOSession({ nonce, returnUrl, ready, isEl, onRetry }: {
 
             <div className="mt-4 grid grid-cols-2 gap-2">
               <a
-                href="https://play.google.com/apps/testing/ekklesia.gr"
+                href="https://play.google.com/store/apps/details?id=ekklesia.gr"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex min-h-16 min-w-0 flex-col justify-center rounded-lg border border-gray-200 bg-white px-3 py-3 text-center text-gray-800 transition-colors hover:border-blue-400 hover:text-blue-700"
               >
                 <span className="block text-sm font-semibold">Google Play</span>
                 <span className="mt-1 block text-[11px] text-gray-500">
-                  {isEl ? "Κλειστή δοκιμή" : "Closed testing"}
+                  {isEl ? "Δημόσια διαθέσιμο" : "Publicly available"}
                 </span>
               </a>
               <a

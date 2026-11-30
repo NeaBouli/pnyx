@@ -27,7 +27,8 @@ RELEASE_NOTES_EL = "v1.0.38 — Στις Ρυθμίσεις επιλέγετε �
 RELEASE_NOTES_EN = "v1.0.38 — Choose in Settings whether to confirm regular votes and corrections on your device. Verified users can vote on devices without a secure screen lock."
 
 FDROID_URL = "https://f-droid.org/packages/ekklesia.gr/"
-PLAYSTORE_URL = "https://play.google.com/apps/testing/ekklesia.gr"
+# Official public Google Play listing.
+PLAYSTORE_URL = "https://play.google.com/store/apps/details?id=ekklesia.gr"
 DIRECT_APK_URL = "https://github.com/NeaBouli/pnyx/releases/download/v1.0.38/ekklesia-v1.0.38-vC67-DIRECT.apk"
 
 
