@@ -54,4 +54,4 @@ pytest-asyncio==1.4.1
 aiosqlite==0.22.1
 anyio==4.15.1
 respx>=0.23.1
-sentry-sdk[fastapi]>=2.73.0
+sentry-sdk[fastapi]==2.75.0
