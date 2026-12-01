@@ -51,21 +51,22 @@ def official_source_url(bill: Any) -> str | None:
     return None
 
 
-def parliament_attribution_fields(bill: Any) -> dict:
+def parliament_attribution_fields(bill: Any, *, include_submitted_date: bool = False) -> dict:
     """Carry per-bill provenance and its republication date into public projections.
 
-    `submitted_date` is the Parliament filing date for PARLIAMENT rows and
-    the Diavgeia publication timestamp for DIAVGEIA rows (two different
-    real-world meanings under one shared, publicly-exposed field name).
+    The source date is opt-in so existing analytics/export schemas stay stable.
+    It is a Parliament filing date or a Diavgeia publication timestamp.
     """
     created_at = _get(bill, "created_at")
-    submitted_date = _get(bill, "submitted_date")
     source = _get(bill, "source")
     parliament_url = _get(bill, "parliament_url")
-    return {
+    fields = {
         "source": source,
         "parliament_url": _parliament_url(parliament_url) if source == "PARLIAMENT" else parliament_url,
         "official_source_url": official_source_url(bill),
         "created_at": created_at.isoformat() if created_at else None,
-        "submitted_date": submitted_date.isoformat() if submitted_date else None,
     }
+    if include_submitted_date:
+        submitted_date = _get(bill, "submitted_date")
+        fields["submitted_date"] = submitted_date.isoformat() if submitted_date else None
+    return fields
