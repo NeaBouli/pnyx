@@ -55,6 +55,18 @@ describe.each(["el", "en"])("native Parliament attribution in %s", (locale) => {
     expect(text(tree)).not.toContain("2099");
   });
 
+  it("does not invent a bill date from source freshness when both bill dates are missing", () => {
+    const tree = ParliamentAttribution({ bill: { ...bill, submitted_date: null, created_at: null }, locale });
+    expect(text(tree)).toContain(locale === "el" ? "Μη διαθέσιμη" : "Unavailable");
+    expect(text(tree)).not.toContain("16/07/2026");
+  });
+
+  it("interprets a naive submitted timestamp as UTC before Athens formatting", () => {
+    const tree = ParliamentAttribution({ bill: { ...bill, submitted_date: "2026-03-05T23:30:00" }, locale });
+    expect(text(tree)).toContain("06/03/2026");
+    expect(text(tree)).not.toContain("date added");
+  });
+
   it.each([null, "", "invalid"])("falls back to created_at, truthfully labelled as the import date (not official), when submitted_date is %s", (submitted_date) => {
     const tree = ParliamentAttribution({ bill: { ...bill, submitted_date, official_source_url: null }, locale });
     expect(text(tree)).toContain("02/01/2026");

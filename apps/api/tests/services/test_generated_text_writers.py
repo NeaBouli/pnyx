@@ -211,11 +211,11 @@ async def test_conversion_savepoint_isolates_one_bad_row_from_already_flushed_ro
     from services import diavgeia_scraper
 
     rows = [
-        ("ADA-GOOD-1", "Official synthetic decision one, long enough", "Α.2", None,
+        ("SYNTHPREFIX1-A", "Official synthetic decision one, long enough", "Α.2", None,
          "https://example.test/1", "OTHER", None, None, None, "1"),
         ("ADA-BAD-2", "Official synthetic decision two, long enough", "Α.2", None,
          "https://example.test/2", "OTHER", None, None, None, "2"),
-        ("ADA-GOOD-3", "Official synthetic decision three, long enough", "Α.2", None,
+        ("SYNTHPREFIX1-B", "Official synthetic decision three, long enough", "Α.2", None,
          "https://example.test/3", "OTHER", None, None, None, "3"),
     ]
 
@@ -268,7 +268,9 @@ async def test_conversion_savepoint_isolates_one_bad_row_from_already_flushed_ro
     assert stats["created"] == 2
     assert stats["skipped"] == 1
     survivors = {bill.diavgeia_ada for bill in session.added}
-    assert survivors == {"ADA-GOOD-1", "ADA-GOOD-3"}
+    assert survivors == {"SYNTHPREFIX1-A", "SYNTHPREFIX1-B"}
+    assert len({bill.id for bill in session.added}) == 2
+    assert len({bill.diavgeia_ada[:12] for bill in session.added}) == 1
     # Full ADA in the id, not a 12-char prefix (the confirmed collision cause).
     assert all(bill.id == f"DIAV-{bill.diavgeia_ada}" for bill in session.added)
 

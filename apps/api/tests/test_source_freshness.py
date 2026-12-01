@@ -40,7 +40,8 @@ def test_new_failure_does_not_advance_success_and_later_success_recovers():
 
 
 @pytest.mark.asyncio
-async def test_bill_list_detail_and_public_source_freshness_serialize_real_state(monkeypatch):
+@pytest.mark.parametrize("submitted_date", [None, datetime(2026, 1, 1, 12)])
+async def test_bill_list_detail_and_public_source_freshness_serialize_real_state(monkeypatch, submitted_date):
     success = datetime.now(timezone.utc).isoformat()
     store = {"scraper:parliament:last_success": success,
              "scraper:diavgeia_municipal:last_success": "2026-01-01T00:00:00+00:00"}
@@ -52,7 +53,7 @@ async def test_bill_list_detail_and_public_source_freshness_serialize_real_state
     assert "scraper:parliament:source_blocked" in store
     bill = ParliamentBill(id="GR-actual", title_el="Δημόσιο νομοσχέδιο", status=BillStatus.ACTIVE,
                           source="PARLIAMENT", ai_summary_reviewed=False,
-                          created_at=datetime(2026, 1, 1, 23, 30))
+                          created_at=datetime(2026, 1, 1, 23, 30), submitted_date=submitted_date)
     async def execute(statement):
         values = [bill.id] if list(statement.selected_columns.keys()) == ["id"] else [bill]
         return SimpleNamespace(
@@ -79,6 +80,7 @@ async def test_bill_list_detail_and_public_source_freshness_serialize_real_state
             assert payload["source_blocked"] is True
             assert payload["source_stale"] is True
             assert payload["created_at"] == "2026-01-01T23:30:00"
+            assert payload["submitted_date"] == (submitted_date.isoformat() if submitted_date else None)
 
 
 @pytest.mark.asyncio
