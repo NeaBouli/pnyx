@@ -54,6 +54,7 @@ class BillSummary(BaseModel):
     status:              str
     governance_level:    str | None = "NATIONAL"
     parliament_vote_date: str | None
+    submitted_date:       str | None = None
     parliament_url:      str | None = None
     official_source_url: str | None = None
     relevance_score:     int | None = 0
@@ -90,6 +91,7 @@ class BillDetail(BaseModel):
     status:                 str
     governance_level:       str | None = "NATIONAL"
     parliament_vote_date:   str | None
+    submitted_date:         str | None = None
     parliament_url:         str | None = None
     official_source_url:    str | None = None
     forum_topic_id:         int | None = None
@@ -308,6 +310,7 @@ async def get_bills(
         status=b.status.value,
         governance_level=b.governance_level.value if b.governance_level else "NATIONAL",
         parliament_vote_date=b.parliament_vote_date.isoformat() if b.parliament_vote_date else None,
+        submitted_date=b.submitted_date.isoformat() if b.submitted_date else None,
         parliament_url=b.parliament_url,
         official_source_url=official_source_url(b),
         forum_topic_id=b.forum_topic_id,
@@ -375,6 +378,7 @@ async def get_trending(
         categories=row[0].categories,
         status=row[0].status.value,
         parliament_vote_date=row[0].parliament_vote_date.isoformat() if row[0].parliament_vote_date else None,
+        submitted_date=row[0].submitted_date.isoformat() if row[0].submitted_date else None,
         parliament_url=row[0].parliament_url,
         official_source_url=official_source_url(row[0]),
         relevance_score=row[1] or 0,
@@ -420,6 +424,7 @@ async def get_bill(bill_id: str, db: AsyncSession = Depends(get_db), request: Re
         status=bill.status.value,
         governance_level=bill.governance_level.value if bill.governance_level else "NATIONAL",
         parliament_vote_date=bill.parliament_vote_date.isoformat() if bill.parliament_vote_date else None,
+        submitted_date=bill.submitted_date.isoformat() if bill.submitted_date else None,
         parliament_url=bill.parliament_url,
         official_source_url=official_source_url(bill),
         forum_topic_id=bill.forum_topic_id,

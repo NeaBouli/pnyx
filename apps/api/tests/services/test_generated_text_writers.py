@@ -1,6 +1,7 @@
 """No external services or bill data: exercise the generation boundaries."""
 
 import inspect
+from contextlib import asynccontextmanager
 from typing import Any
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -32,6 +33,13 @@ REVIEW_LEGISLATIVE_PROSE = (
     'Η έκθεση παραθέτει "introduces new requirements" ως όρο της συμφωνίας.',
     "Η απόφαση αφορά τα API PDF GDPR και τον φορέα Digital Services Programme για τη βελτίωση των δημόσιων υπηρεσιών.",
 )
+
+
+@asynccontextmanager
+async def _noop_savepoint():
+    """Fake session.begin_nested(): these fakes never fail mid-row, so a
+    savepoint here is a pure no-op context manager."""
+    yield
 
 
 def _summary(text: str = GOOD) -> dict[str, Any]:
@@ -179,7 +187,7 @@ async def test_diavgeia_conversion_keeps_official_fields(monkeypatch: pytest.Mon
     row = ("SYNTH-1", subject, "Α.2", label,
            "https://example.test/bill", "OTHER", None, None, None, "123")
     db = SimpleNamespace(execute=AsyncMock(return_value=SimpleNamespace(fetchall=lambda: [row])),
-                         add=added.append, flush=AsyncMock())
+                         add=added.append, flush=AsyncMock(), begin_nested=_noop_savepoint)
     monkeypatch.setattr(diavgeia_scraper, "_sync_existing_decision_bill_scopes", AsyncMock(return_value=0))
     monkeypatch.setattr(diavgeia_scraper, "commit_and_invalidate_representation", AsyncMock())
     clean_label = diavgeia_scraper._clean_org_label(label)
@@ -189,6 +197,80 @@ async def test_diavgeia_conversion_keeps_official_fields(monkeypatch: pytest.Mon
     assert added[0].pill_el == (f"Διαύγεια: {clean_label}" if clean_label else "Διαύγεια")
     assert added[0].summary_short_el == added[0].title_el == subject
     assert added[0].generated_content_provenance is None
+
+
+async def test_conversion_savepoint_isolates_one_bad_row_from_already_flushed_rows(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Regression for the confirmed production defect (2026-12-01): a single
+    row's IntegrityError called session.rollback(), which discarded every
+    bill already flushed earlier in the SAME run (the batch only commits
+    once) while `created` kept counting the now-reverted rows as successes.
+    A per-row savepoint must isolate only the rejected row."""
+    from sqlalchemy.exc import IntegrityError
+    from services import diavgeia_scraper
+
+    rows = [
+        ("ADA-GOOD-1", "Official synthetic decision one, long enough", "Α.2", None,
+         "https://example.test/1", "OTHER", None, None, None, "1"),
+        ("ADA-BAD-2", "Official synthetic decision two, long enough", "Α.2", None,
+         "https://example.test/2", "OTHER", None, None, None, "2"),
+        ("ADA-GOOD-3", "Official synthetic decision three, long enough", "Α.2", None,
+         "https://example.test/3", "OTHER", None, None, None, "3"),
+    ]
+
+    class _FakeSavepoint:
+        def __init__(self, session):
+            self.session = session
+            self._mark = None
+
+        async def __aenter__(self):
+            self._mark = len(self.session.added)
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb):
+            if exc_type is not None:
+                del self.session.added[self._mark:]
+            return False
+
+    class FakeSession:
+        def __init__(self):
+            self.added: list[object] = []
+            self.rolled_back_whole_session = False
+
+        def add(self, obj):
+            self.added.append(obj)
+
+        async def execute(self, *a, **k):
+            return SimpleNamespace(fetchall=lambda: rows)
+
+        async def flush(self):
+            if self.added and self.added[-1].diavgeia_ada == "ADA-BAD-2":
+                raise IntegrityError("duplicate key", None, BaseException())
+
+        async def rollback(self):
+            # The old code path: must never fire for a single bad row once
+            # the savepoint fix is in place.
+            self.rolled_back_whole_session = True
+            self.added.clear()
+
+        def begin_nested(self):
+            return _FakeSavepoint(self)
+
+    session = FakeSession()
+    monkeypatch.setattr(diavgeia_scraper, "_sync_existing_decision_bill_scopes", AsyncMock(return_value=0))
+    monkeypatch.setattr(diavgeia_scraper, "commit_and_invalidate_representation", AsyncMock())
+    monkeypatch.setattr(diavgeia_scraper, "resolve_org_label", AsyncMock(return_value=None))
+
+    stats = await diavgeia_scraper.convert_decisions_to_bills(session)
+
+    assert not session.rolled_back_whole_session
+    assert stats["created"] == 2
+    assert stats["skipped"] == 1
+    survivors = {bill.diavgeia_ada for bill in session.added}
+    assert survivors == {"ADA-GOOD-1", "ADA-GOOD-3"}
+    # Full ADA in the id, not a 12-char prefix (the confirmed collision cause).
+    assert all(bill.id == f"DIAV-{bill.diavgeia_ada}" for bill in session.added)
 
 
 async def test_automatic_org_resolution_keeps_official_latin_label(monkeypatch: pytest.MonkeyPatch) -> None:

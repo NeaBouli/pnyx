@@ -184,13 +184,21 @@ async def scrape_decisions(
                     )
 
                     try:
-                        res = await session.execute(stmt)
+                        # A savepoint isolates this one row: on error, only its
+                        # own statement is undone. A plain session.rollback()
+                        # here would discard every row already upserted in
+                        # this same session since the last commit (the batch
+                        # only commits once, after the loop) while the error
+                        # path never even counted the row as skipped — the
+                        # whole-batch-rollback-with-inflated-counters defect.
+                        async with session.begin_nested():
+                            res = await session.execute(stmt)
                         if res.rowcount == 1:
                             result.inserted += 1
                         else:
                             result.updated += 1
                     except Exception as e:
-                        await session.rollback()
+                        result.skipped += 1
                         result.errors.append(f"Upsert failed: {type(e).__name__}")
                         logger.error("Diavgeia upsert error=%s", type(e).__name__)
 
@@ -328,7 +336,15 @@ async def convert_decisions_to_bills(session: AsyncSession) -> dict:
             skipped += 1
             continue
 
-        bill_id = f"DIAV-{ada[:12]}"
+        # Full ADA, not a 12-char prefix: diavgeia_decisions.ada is unique
+        # and up to 32 chars (avg length ~12.6 in production), so truncating
+        # to 12 can collide two distinct ADAs onto the same bill_id primary
+        # key. Confirmed in production: one such colliding pair exists today,
+        # and the one logged "[NEA-199] Conversion error=IntegrityError" in
+        # the last 7 days matches exactly this collision — a specific
+        # unconverted Α.2 row whose truncated id already belongs to an
+        # already-converted bill, so it fails on every run, forever.
+        bill_id = f"DIAV-{ada}"
         gov, dimos_id, periferia_id = _canonical_bill_scope(
             gov_level,
             dimos_id,
@@ -358,12 +374,20 @@ async def convert_decisions_to_bills(session: AsyncSession) -> dict:
         )
 
         try:
-            session.add(bill)
-            await session.flush()
+            # Savepoint, not a full session.rollback(): a rejected row (PK
+            # collision, constraint violation) must undo only itself, never
+            # the bills already flushed earlier in this same run. The
+            # previous session.rollback() here discarded the WHOLE
+            # accumulated, uncommitted batch on a single bad row — while
+            # `created` kept counting the now-reverted rows as successes.
+            # This is the confirmed cause of the catalogue staying frozen
+            # for weeks despite continuous raw ingestion.
+            async with session.begin_nested():
+                session.add(bill)
+                await session.flush()
             created += 1
             logger.info("[NEA-199] Created bill %s from ADA %s", bill_id, ada)
         except Exception as e:
-            await session.rollback()
             skipped += 1
             logger.warning("[NEA-199] Conversion error=%s", type(e).__name__)
 

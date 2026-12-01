@@ -13,6 +13,13 @@ import respx
 from services import diavgeia_org_lookup as lookup
 
 
+@asynccontextmanager
+async def _noop_savepoint():
+    """Fake session.begin_nested(): these fakes never fail mid-row, so a
+    savepoint here is a pure no-op context manager."""
+    yield
+
+
 @pytest.fixture
 def label_store(monkeypatch, scraper_clock, offline_http_client):
     clock = scraper_clock
@@ -263,7 +270,7 @@ async def test_organization_outage_bounds_total_conversion_latency(label_store, 
              "https://example.test/doc", "OTHER", None, None, None, str(42 + i)) for i in range(101)]
     added = []
     db = SimpleNamespace(execute=AsyncMock(return_value=SimpleNamespace(fetchall=lambda: rows)),
-                         add=added.append, flush=AsyncMock())
+                         add=added.append, flush=AsyncMock(), begin_nested=_noop_savepoint)
     monkeypatch.setattr(scraper, "_sync_existing_decision_bill_scopes", AsyncMock(return_value=0))
     commit = AsyncMock()
     monkeypatch.setattr(scraper, "commit_and_invalidate_representation", commit)
@@ -310,7 +317,8 @@ async def test_raw_import_outage_budget_is_shared_across_all_uids(label_store, m
         async def search_decisions(self, **kwargs):
             return {"decisions": records}
 
-    db = SimpleNamespace(execute=AsyncMock(return_value=SimpleNamespace(rowcount=1)), commit=AsyncMock())
+    db = SimpleNamespace(execute=AsyncMock(return_value=SimpleNamespace(rowcount=1)), commit=AsyncMock(),
+                         begin_nested=_noop_savepoint)
 
     @asynccontextmanager
     async def session():
@@ -356,7 +364,7 @@ async def test_conversion_uses_shared_live_resolution_and_neutral_fallback(label
     rows = [(f"SYNTH-{i}", subject, "Α.2", "[unknown:42]", "https://example.test/doc",
              "OTHER", None, None, None, "42") for i in range(2)]
     db = SimpleNamespace(execute=AsyncMock(return_value=SimpleNamespace(fetchall=lambda: rows)),
-                         add=added.append, flush=AsyncMock())
+                         add=added.append, flush=AsyncMock(), begin_nested=_noop_savepoint)
     monkeypatch.setattr(scraper, "_sync_existing_decision_bill_scopes", AsyncMock(return_value=0))
     monkeypatch.setattr(scraper, "commit_and_invalidate_representation", AsyncMock())
     with respx.mock() as mock:
@@ -392,7 +400,8 @@ async def test_scrape_stores_resolved_label_and_retains_raw_uid(label_store, mon
 
     monkeypatch.setattr(scraper, "DiavgeiaClient", Client)
     monkeypatch.setattr(scraper, "_resolve_org", AsyncMock(return_value=(None, None, "OTHER")))
-    db = SimpleNamespace(execute=AsyncMock(return_value=SimpleNamespace(rowcount=1)), commit=AsyncMock())
+    db = SimpleNamespace(execute=AsyncMock(return_value=SimpleNamespace(rowcount=1)), commit=AsyncMock(),
+                         begin_nested=_noop_savepoint)
     with respx.mock() as mock:
         mock.get(f"{lookup.ORGANIZATIONS_URL}/42").respond(
             200 if live_label else 404, json={"uid": "42", "label": live_label})
