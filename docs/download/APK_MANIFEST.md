@@ -46,6 +46,8 @@ Post-publication validation:
 
 ## ekklesia mobile
 
+Status: **currently live** — v1.0.38 / versionCode 67, unchanged below.
+
 | Field | Value |
 |---|---|
 | Version | 1.0.38 |
@@ -62,6 +64,28 @@ Historical v1.0.33 artifact/build/signature and Play Closed Testing evidence is
 recorded in [the vC62 release receipt](../operations/ANDROID_V62_RELEASE_2026-10-06.md).
 Google Play production access remains pending. F-Droid builds independently and
 may trail the Direct release.
+
+### v1.0.39 / versionCode 68 — candidate, not yet published
+
+Status: **candidate — prepared source only**. The AAB/APK are being built by a
+separate worker; no v1.0.39 asset exists at GitHub, Google Play or F-Droid yet.
+Do not treat the fields below as live until root verifies the real artifact and
+replaces the SHA-256.
+
+| Field | Value |
+|---|---|
+| Version | 1.0.39 |
+| versionCode | 68 |
+| Package | ekklesia.gr |
+| Direct APK SHA-256 | `PENDING — build not yet available; do not fabricate or copy a prior checksum` |
+| Canonical APK URL (target, not yet live) | `https://github.com/NeaBouli/pnyx/releases/download/v1.0.39/ekklesia-v1.0.39-vC68-DIRECT.apk` |
+| Includes | Per-bill submission date now shown separately from the poll timestamp (ParliamentAttribution). |
+
+Replacement gate: root fills in the real SHA-256 and flips the "currently live"
+section above only after (1) the GitHub v1.0.39 release with the signed Direct
+APK exists, (2) the checksum is verified against that asset, and (3) Google
+Play / F-Droid availability is independently confirmed per channel. Until then
+the v1.0.38 / vC67 entry above remains the one actually served to users.
 
 Android treats the Direct, Google Play and F-Droid builds as separate signing
 channels. Installing one channel over another can therefore report a package

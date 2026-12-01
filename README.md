@@ -221,6 +221,12 @@ The proposed Minima-based platform generation is documented in
 a separate gated track and does not authorize changes to the V1 runtime or a
 production rollout.
 
+Planned local SIM/phone-number possession check (Self-SMS), [GH#790](https://github.com/NeaBouli/pnyx/issues/790).
+Feasibility, security and privacy assessment required before implementation.
+This is an Alpha-stage idea, not a shipped feature: it would not by itself
+prove a trusted server-side proof from a local device flag, and it does not
+change the current HLR verification flow.
+
 ---
 
 ## Documentation
