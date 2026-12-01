@@ -30,12 +30,14 @@ const bill: AttributionBill = {
 const NEGATIVE = ["http://www.hellenicparliament.gr/bill/123", "https://evil.example/", "https://www.hellenicparliament.gr@evil.example/", "https://evil.example@www.hellenicparliament.gr/", "https://user:pass@www.hellenicparliament.gr/", "https://www.hellenicparliament.gr:443/", "https://www.hellenicparliament.gr:444/", "https://www.hellenicparliament.gr.evil.example/", "https://www.hellenicparliament.gr./", "//www.hellenicparliament.gr/", "javascript:alert(1)", "not a url", "https://www.hellenicparliament.gr\\@evil.example/", "https://www.hellenicparliament.gr\n.evil.example/"];
 
 describe.each(["el", "en"])("native Parliament attribution in %s", (locale) => {
-  it("renders the exact attribution and Athens date, and opens Original externally without card navigation", () => {
-    const tree = ParliamentAttribution({ bill, locale });
+  it("prefers the official submitted_date over created_at and the global source timestamp, as an official date (no fallback suffix)", () => {
+    const tree = ParliamentAttribution({ bill: { ...bill, submitted_date: "2026-03-05" }, locale });
     expect(text(tree)).toContain(locale === "el"
       ? "Αναδημοσίευση από τη διαδικτυακή πύλη της Βουλής των Ελλήνων"
       : "Republished from the website of the Hellenic Parliament");
-    expect(text(tree)).toContain((locale === "el" ? "Ημερομηνία: " : "Date: ") + "17/07/2026");
+    expect(text(tree)).toContain((locale === "el" ? "Ημερομηνία: " : "Date: ") + "05/03/2026");
+    expect(text(tree)).not.toContain("προσθήκης");
+    expect(text(tree)).not.toContain("added");
     const link = nodes(tree).find(node => node.props.accessibilityRole === "link")!;
     expect(text(link)).toBe(locale === "el" ? "Πρωτότυπο" : "Original");
     const stopPropagation = vi.fn();
@@ -44,11 +46,27 @@ describe.each(["el", "en"])("native Parliament attribution in %s", (locale) => {
     expect(native.openURL).toHaveBeenLastCalledWith(bill.official_source_url);
   });
 
-  it.each([null, "", "invalid"])("uses UTC created_at when last success is %s, and the Parliament URL fallback", (source_last_success) => {
-    const tree = ParliamentAttribution({ bill: { ...bill, source_last_success, official_source_url: null }, locale });
+  it("never uses the global source-poll timestamp as the bill's own date, even when it differs from created_at and no submitted_date is supplied", () => {
+    // Regression for the confirmed defect: two bills weeks apart in real age
+    // both showed the same global source_last_success. created_at (this
+    // bill's own column) must win regardless of what source_last_success is.
+    const tree = ParliamentAttribution({ bill: { ...bill, submitted_date: null, source_last_success: "2099-12-31T00:00:00Z" }, locale });
+    expect(text(tree)).toContain((locale === "el" ? "Ημερομηνία: " : "Date: ") + "02/01/2026");
+    expect(text(tree)).not.toContain("2099");
+  });
+
+  it.each([null, "", "invalid"])("falls back to created_at, truthfully labelled as the import date (not official), when submitted_date is %s", (submitted_date) => {
+    const tree = ParliamentAttribution({ bill: { ...bill, submitted_date, official_source_url: null }, locale });
     expect(text(tree)).toContain("02/01/2026");
+    expect(text(tree)).toContain(locale === "el" ? "(ημερομηνία προσθήκης)" : "(date added)");
     nodes(tree).find(node => node.props.accessibilityRole === "link")!.props.onPress!({ stopPropagation: vi.fn() });
     expect(native.openURL).toHaveBeenLastCalledWith(bill.parliament_url);
+  });
+
+  it.each(["", "invalid"])("treats an unparseable submitted_date (%s) as not supplied, not as a valid official date", (submitted_date) => {
+    const tree = ParliamentAttribution({ bill: { ...bill, submitted_date }, locale });
+    expect(text(tree)).toContain((locale === "el" ? "Ημερομηνία: " : "Date: ") + "02/01/2026"
+      + (locale === "el" ? " (ημερομηνία προσθήκης)" : " (date added)"));
   });
 
   it.each(["DIAVGEIA", "UNKNOWN", null, undefined, ""])("does not attribute source %s to Parliament", (source) => {
