@@ -2,7 +2,7 @@
   "expo": {
     "name": "εκκλησία",
     "slug": "ekklesia-gr",
-    "version": "1.0.38",
+    "version": "1.0.39",
     "orientation": "portrait",
     "icon": "./assets/pnx.png",
     "scheme": "ekklesia",
@@ -27,7 +27,7 @@
       "edgeToEdgeEnabled": false,
       "jsEngine": "hermes",
       "package": "ekklesia.gr",
-      "versionCode": 67,
+      "versionCode": 68,
       "permissions": [
         "INTERNET",
         "RECEIVE_BOOT_COMPLETED",
@@ -70,6 +70,16 @@
         "expo-notifications",
         {
           "color": "#2563eb"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableProguardInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "extraProguardRules": "-keep class uniffi.** { *; }\n-keep class com.sun.jna.** { *; }\n-keepclassmembers class * extends com.sun.jna.Structure { *; }\n-dontwarn com.sun.jna.**\n-keep class expo.modules.semaphore.** { *; }"
+          }
         }
       ]
     ],
