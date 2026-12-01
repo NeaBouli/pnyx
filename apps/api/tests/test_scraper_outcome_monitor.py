@@ -168,7 +168,7 @@ def test_malformed_bytes_safe():
 
 # --- Real scheduled_diavgeia_scrape body (loaded from main.py AST, not copied) ---
 
-def _load_scheduler(monkeypatch, result=None, convert_exc=None, scrape_exc=None):
+def _load_scheduler(monkeypatch, result=None, convert_exc=None, scrape_exc=None, convert_result=None):
     src = open(os.path.join(os.path.dirname(__file__), "..", "main.py"), encoding="utf-8").read()
     fn = next(n for n in ast.parse(src).body
               if isinstance(n, ast.AsyncFunctionDef) and n.name == "scheduled_diavgeia_scrape")
@@ -189,7 +189,7 @@ def _load_scheduler(monkeypatch, result=None, convert_exc=None, scrape_exc=None)
     async def convert(*a, **k):
         if convert_exc:
             raise convert_exc
-        return {"created": 0, "skipped": 0}
+        return convert_result if convert_result is not None else {"created": 0, "skipped": 0}
 
     async def backfill(*a, **k):
         return 0
@@ -234,6 +234,25 @@ def test_scheduler_conversion_failure_degraded(monkeypatch):
     asyncio.run(_load_scheduler(monkeypatch, _result([]), convert_exc=RuntimeError("x"))())
     assert store["scraper:diavgeia_municipal:last_outcome"] == "degraded"
     assert store["scraper:diavgeia_municipal:last_outcome_reason"] == "conversion_failed"
+
+
+def test_scheduler_partial_conversion_rejection_is_degraded(monkeypatch):
+    store = {}
+    _patch(monkeypatch, store)
+    asyncio.run(_load_scheduler(monkeypatch, _result([]), convert_result={
+        "created": 2, "skipped": 1, "rejected": 1,
+    })())
+    assert store["scraper:diavgeia_municipal:last_outcome"] == "degraded"
+    assert store["scraper:diavgeia_municipal:last_outcome_reason"] == "conversion_failed"
+
+
+def test_scheduler_benign_conversion_skip_stays_clean(monkeypatch):
+    store = {}
+    _patch(monkeypatch, store)
+    asyncio.run(_load_scheduler(monkeypatch, _result([]), convert_result={
+        "created": 2, "skipped": 1, "rejected": 0,
+    })())
+    assert store["scraper:diavgeia_municipal:last_outcome"] == "clean"
 
 
 def test_scheduler_outer_exception_failed(monkeypatch):

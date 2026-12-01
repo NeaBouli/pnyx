@@ -324,6 +324,7 @@ class BillResults(BaseModel):
     parliament_url:   str | None = None
     official_source_url: str | None = None
     created_at: str | None = None
+    submitted_date: str | None = None
     source_last_success: str | None = None
     diavgeia_ada:     str | None = None
     total_votes:      int | None
@@ -1261,6 +1262,7 @@ async def get_results(bill_id: str, db: AsyncSession = Depends(get_db), request:
             bill_id=bill_id, title_el=bill.title_el, status=bill.status.value,
             source=bill.source or "PARLIAMENT",
             created_at=parliament_attribution_fields(bill)["created_at"],
+            submitted_date=parliament_attribution_fields(bill, include_submitted_date=True)["submitted_date"],
             pill_el=bill.pill_el,
             summary_short_el=bill.summary_short_el,
             summary_long_el=bill.summary_long_el,
@@ -1337,6 +1339,7 @@ async def get_results(bill_id: str, db: AsyncSession = Depends(get_db), request:
         status=bill.status.value,
         source=bill.source or "PARLIAMENT",
         created_at=parliament_attribution_fields(bill)["created_at"],
+        submitted_date=parliament_attribution_fields(bill, include_submitted_date=True)["submitted_date"],
         pill_el=bill.pill_el,
         summary_short_el=bill.summary_short_el,
         summary_long_el=bill.summary_long_el,

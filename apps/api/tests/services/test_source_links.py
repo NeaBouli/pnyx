@@ -71,6 +71,22 @@ def test_attribution_fields_preserve_provenance_date_and_do_not_invent_local_ori
     assert parliament_attribution_fields(local)['created_at'] is None
 
 
+@pytest.mark.parametrize("as_dict", [False, True])
+@pytest.mark.parametrize("has_date", [False, True])
+def test_source_date_is_opt_in_without_changing_shared_export_contract(as_dict, has_date):
+    from datetime import datetime
+    from services.source_links import parliament_attribution_fields
+
+    submitted = datetime(2026, 1, 2, 12) if has_date else None
+    data = {"source": "PARLIAMENT", "submitted_date": submitted}
+    value = data if as_dict else SimpleNamespace(**data)
+    original = parliament_attribution_fields(value)
+    assert set(original) == {"source", "parliament_url", "official_source_url", "created_at"}
+    assert parliament_attribution_fields(value, include_submitted_date=True) == {
+        **original, "submitted_date": submitted.isoformat() if submitted else None,
+    }
+
+
 @pytest.mark.parametrize("source,url,attributed", [
     ("PARLIAMENT", "https://www.hellenicparliament.gr/bill/123", True),
     ("PARLIAMENT", "https://hellenicparliament.gr/bill/123", True),

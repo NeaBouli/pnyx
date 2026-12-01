@@ -167,6 +167,9 @@ export interface Bill {
   source?: string | null;
   source_last_success?: string | null;
   created_at?: string | null;
+  // Bill-specific source date. Older API responses may omit it; the
+  // attribution component labels its created_at fallback as "date added".
+  submitted_date?: string | null;
   source_blocked?: boolean;
   source_stale?: boolean;
   diavgeia_ada?: string | null;
@@ -418,6 +421,7 @@ export async function fetchVoteStatus(
 
 export interface BillResults {
   created_at?: string | null;
+  submitted_date?: string | null;
   source_last_success?: string | null;
   bill_id: string;
   title_el: string;

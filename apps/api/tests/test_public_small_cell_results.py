@@ -179,9 +179,16 @@ async def test_public_and_ordinary_results_suppress_counts_shares_and_derived_va
 
 
 @pytest.mark.asyncio
-async def test_public_results_http_response_preserves_nulls_and_schema(monkeypatch):
+@pytest.mark.parametrize("hidden", [False, True])
+@pytest.mark.parametrize("submitted_date", [None, datetime(2026, 1, 2, 12)])
+async def test_public_results_http_response_preserves_nulls_and_schema(monkeypatch, hidden, submitted_date):
     aggregate(monkeypatch, voting, [8, 1, 0, 0])
     bill = bill_fixture()
+    bill.submitted_date = submitted_date
+    bill.created_at = datetime(2026, 1, 3, 12)
+    if hidden:
+        bill.status = BillStatus.ACTIVE
+        bill.results_visibility = "HIDDEN"
     app = FastAPI()
     app.include_router(voting.router)
     app.dependency_overrides[get_db] = lambda: Db(rows=[[bill]])
@@ -189,6 +196,9 @@ async def test_public_results_http_response_preserves_nulls_and_schema(monkeypat
         response = await client.get(f"/api/v1/vote/{bill.id}/results")
     assert response.status_code == 200
     data = response.json()
+    assert data["created_at"] == "2026-01-03T12:00:00"
+    assert data["submitted_date"] == (submitted_date.isoformat() if submitted_date else None)
+    assert data["results_hidden"] is hidden
     assert data["total_votes"] is None and data["suppressed"] is True
     assert data["yes_count"] is None and data["unknown_percent"] is None
 
@@ -431,6 +441,7 @@ async def test_flag_off_http_results_preserve_main_values_with_attribution_dates
     import json
     payload = response.json()
     assert payload.pop("created_at") is None
+    assert payload.pop("submitted_date") is None
     assert payload.pop("source_last_success") is None
     assert payload == json.loads(expected)
     assert "suppressed" not in response.json() and "suppression_k" not in response.json()

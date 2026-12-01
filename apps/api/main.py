@@ -865,6 +865,13 @@ async def scheduled_diavgeia_scrape():
                 conv = await convert_decisions_to_bills(session)
                 if conv["created"] > 0:
                     logger.info("[NEA-199] Converted %d Diavgeia decisions to bills", conv["created"])
+                if conv.get("rejected", 0) > 0:
+                    # Rows rejected by the DB (constraint/PK) are a real
+                    # failure, not a benign skip — the savepoint keeps the
+                    # batch moving, but a permanently-rejected row must
+                    # still surface as degraded, not a clean success.
+                    conversion_failed = True
+                    logger.warning("[NEA-199] %d decisions rejected during conversion", conv["rejected"])
                 backfilled = await backfill_diavgeia_bill_dates(session)
                 if backfilled > 0:
                     logger.info("[NEA-199] Backfilled %d Diavgeia bill source dates", backfilled)
