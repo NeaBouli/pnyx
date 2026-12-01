@@ -201,7 +201,7 @@
     {
       "method": "GET",
       "path": "/api/v1/analytics/overview",
-      "source": "apps/mobile/src/lib/api.ts:537"
+      "source": "apps/mobile/src/lib/api.ts:541"
     },
     {
       "method": "GET",
@@ -226,17 +226,17 @@
     {
       "method": "GET",
       "path": "/api/v1/bills",
-      "source": "apps/mobile/src/lib/api.ts:216"
+      "source": "apps/mobile/src/lib/api.ts:219"
     },
     {
       "method": "GET",
       "path": "/api/v1/bills/trending",
-      "source": "apps/mobile/src/lib/api.ts:533"
+      "source": "apps/mobile/src/lib/api.ts:537"
     },
     {
       "method": "GET",
       "path": "/api/v1/bills/{bill_id}",
-      "source": "apps/mobile/src/lib/api.ts:220"
+      "source": "apps/mobile/src/lib/api.ts:223"
     },
     {
       "method": "GET",
@@ -246,7 +246,7 @@
     {
       "method": "GET",
       "path": "/api/v1/consensus/representation",
-      "source": "apps/mobile/src/lib/api.ts:526"
+      "source": "apps/mobile/src/lib/api.ts:530"
     },
     {
       "method": "PATCH",
@@ -271,7 +271,7 @@
     {
       "method": "GET",
       "path": "/api/v1/mp/ranking",
-      "source": "apps/mobile/src/lib/api.ts:541"
+      "source": "apps/mobile/src/lib/api.ts:545"
     },
     {
       "method": "POST",
@@ -306,52 +306,52 @@
     {
       "method": "POST",
       "path": "/api/v1/polis/register-key",
-      "source": "apps/mobile/src/lib/api.ts:708"
+      "source": "apps/mobile/src/lib/api.ts:712"
     },
     {
       "method": "GET",
       "path": "/api/v1/polis/tickets",
-      "source": "apps/mobile/src/lib/api.ts:699"
+      "source": "apps/mobile/src/lib/api.ts:703"
     },
     {
       "method": "POST",
       "path": "/api/v1/polis/tickets",
-      "source": "apps/mobile/src/lib/api.ts:724"
+      "source": "apps/mobile/src/lib/api.ts:728"
     },
     {
       "method": "POST",
       "path": "/api/v1/polis/tickets/{ticket_id}/votes",
-      "source": "apps/mobile/src/lib/api.ts:741"
+      "source": "apps/mobile/src/lib/api.ts:745"
     },
     {
       "method": "GET",
       "path": "/api/v1/politicians/",
-      "source": "apps/mobile/src/lib/api.ts:585"
+      "source": "apps/mobile/src/lib/api.ts:589"
     },
     {
       "method": "GET",
       "path": "/api/v1/politicians/my-evaluations/bulk",
-      "source": "apps/mobile/src/lib/api.ts:679"
+      "source": "apps/mobile/src/lib/api.ts:683"
     },
     {
       "method": "POST",
       "path": "/api/v1/politicians/{ada_number}/evaluate",
-      "source": "apps/mobile/src/lib/api.ts:608"
+      "source": "apps/mobile/src/lib/api.ts:612"
     },
     {
       "method": "GET",
       "path": "/api/v1/politicians/{ada_number}/my-evaluation",
-      "source": "apps/mobile/src/lib/api.ts:664"
+      "source": "apps/mobile/src/lib/api.ts:668"
     },
     {
       "method": "GET",
       "path": "/api/v1/politicians/{ada_number}/questions",
-      "source": "apps/mobile/src/lib/api.ts:590"
+      "source": "apps/mobile/src/lib/api.ts:594"
     },
     {
       "method": "GET",
       "path": "/api/v1/politicians/{ada_number}/scores",
-      "source": "apps/mobile/src/lib/api.ts:622"
+      "source": "apps/mobile/src/lib/api.ts:626"
     },
     {
       "method": "POST",
@@ -361,7 +361,7 @@
     {
       "method": "POST",
       "path": "/api/v1/vote",
-      "source": "apps/mobile/src/lib/api.ts:358"
+      "source": "apps/mobile/src/lib/api.ts:361"
     },
     {
       "method": "POST",
@@ -371,52 +371,52 @@
     {
       "method": "PUT",
       "path": "/api/v1/vote/{bill_id}/correct",
-      "source": "apps/mobile/src/lib/api.ts:375"
+      "source": "apps/mobile/src/lib/api.ts:378"
     },
     {
       "method": "GET",
       "path": "/api/v1/vote/{bill_id}/results",
-      "source": "apps/mobile/src/lib/api.ts:462"
+      "source": "apps/mobile/src/lib/api.ts:466"
     },
     {
       "method": "POST",
       "path": "/api/v1/vote/{bill_id}/status",
-      "source": "apps/mobile/src/lib/api.ts:406"
+      "source": "apps/mobile/src/lib/api.ts:409"
     },
     {
       "method": "POST",
       "path": "/api/v1/zk/opt-in",
-      "source": "apps/mobile/src/lib/api.ts:266"
+      "source": "apps/mobile/src/lib/api.ts:269"
     },
     {
       "method": "GET",
       "path": "/api/v1/zk/roots/{vote_scope_id}",
-      "source": "apps/mobile/src/lib/api.ts:292"
+      "source": "apps/mobile/src/lib/api.ts:295"
     },
     {
       "method": "GET",
       "path": "/api/v1/zk/roots/{vote_scope_id}/members",
-      "source": "apps/mobile/src/lib/api.ts:296"
+      "source": "apps/mobile/src/lib/api.ts:299"
     },
     {
       "method": "GET",
       "path": "/api/v1/zk/scopes/{vote_scope_id}/status",
-      "source": "apps/mobile/src/lib/api.ts:248"
+      "source": "apps/mobile/src/lib/api.ts:251"
     },
     {
       "method": "GET",
       "path": "/api/v1/zk/status",
-      "source": "apps/mobile/src/lib/api.ts:226"
+      "source": "apps/mobile/src/lib/api.ts:229"
     },
     {
       "method": "POST",
       "path": "/api/v1/zk/verify",
-      "source": "apps/mobile/src/lib/api.ts:310"
+      "source": "apps/mobile/src/lib/api.ts:313"
     },
     {
       "method": "POST",
       "path": "/api/v1/zk/vote",
-      "source": "apps/mobile/src/lib/api.ts:333"
+      "source": "apps/mobile/src/lib/api.ts:336"
     },
     {
       "method": "POST",

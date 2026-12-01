@@ -266,13 +266,88 @@ async def test_conversion_savepoint_isolates_one_bad_row_from_already_flushed_ro
 
     assert not session.rolled_back_whole_session
     assert stats["created"] == 2
-    assert stats["skipped"] == 1
+    assert stats["skipped"] == 0
+    assert stats["rejected"] == 1
     survivors = {bill.diavgeia_ada for bill in session.added}
     assert survivors == {"SYNTHPREFIX1-A", "SYNTHPREFIX1-B"}
     assert len({bill.id for bill in session.added}) == 2
     assert len({bill.diavgeia_ada[:12] for bill in session.added}) == 1
-    # Full ADA in the id, not a 12-char prefix (the confirmed collision cause).
-    assert all(bill.id == f"DIAV-{bill.diavgeia_ada}" for bill in session.added)
+    # SHA-256(full ADA), not a raw 12-char prefix: two ADAs sharing the same
+    # first 12 chars (the confirmed collision shape) must still get distinct,
+    # fixed-length ids disjoint from the legacy "DIAV-{ada[:12]}" id space.
+    import hashlib
+    for bill in session.added:
+        expected = f"DIAV-{hashlib.sha256(bill.diavgeia_ada.encode('utf-8')).hexdigest()[:40]}"
+        assert bill.id == expected
+        assert len(bill.id) <= 50
+        assert bill.id != f"DIAV-{bill.diavgeia_ada[:12]}"
+
+
+async def test_conversion_id_scheme_avoids_legacy_truncated_id_residual_collision(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """P1 residual gap from the independent review: a full-ADA id still
+    equals an existing legacy "DIAV-{ada[:12]}" primary key whenever a *new*
+    row's own ADA is exactly 12 characters and matches the first 12 of some
+    already-converted, longer ADA. The SHA-256-based id must never collide
+    with that legacy id, so the row converts instead of being rejected
+    forever."""
+    import hashlib
+    from sqlalchemy.exc import IntegrityError
+    from services import diavgeia_scraper
+
+    twelve_char_ada = "ABCDEFGHIJKL"
+    legacy_id_a_longer_ada_would_also_produce = f"DIAV-{twelve_char_ada}"
+    rows = [(twelve_char_ada, "Official synthetic decision, long enough", "Α.2", None,
+             "https://example.test/x", "OTHER", None, None, None, "1")]
+
+    class _FakeSavepoint:
+        def __init__(self, session):
+            self.session = session
+            self._mark = None
+
+        async def __aenter__(self):
+            self._mark = len(self.session.added)
+            return self
+
+        async def __aexit__(self, exc_type, exc, tb):
+            if exc_type is not None:
+                del self.session.added[self._mark:]
+            return False
+
+    class FakeSession:
+        def __init__(self):
+            self.added: list[object] = []
+
+        def add(self, obj):
+            self.added.append(obj)
+
+        async def execute(self, *a, **k):
+            return SimpleNamespace(fetchall=lambda: rows)
+
+        async def flush(self):
+            # Model the old scheme's exact failure: if the computed id were
+            # the legacy truncated form, the DB would reject it as a
+            # duplicate of an already-converted, longer-ADA bill.
+            if self.added[-1].id == legacy_id_a_longer_ada_would_also_produce:
+                raise IntegrityError("duplicate key", None, BaseException())
+
+        def begin_nested(self):
+            return _FakeSavepoint(self)
+
+    session = FakeSession()
+    monkeypatch.setattr(diavgeia_scraper, "_sync_existing_decision_bill_scopes", AsyncMock(return_value=0))
+    monkeypatch.setattr(diavgeia_scraper, "commit_and_invalidate_representation", AsyncMock())
+    monkeypatch.setattr(diavgeia_scraper, "resolve_org_label", AsyncMock(return_value=None))
+
+    stats = await diavgeia_scraper.convert_decisions_to_bills(session)
+
+    assert stats["created"] == 1
+    assert stats["rejected"] == 0
+    new_id = session.added[0].id
+    assert new_id != legacy_id_a_longer_ada_would_also_produce
+    assert new_id == f"DIAV-{hashlib.sha256(twelve_char_ada.encode('utf-8')).hexdigest()[:40]}"
+    assert len(new_id) <= 50
 
 
 async def test_automatic_org_resolution_keeps_official_latin_label(monkeypatch: pytest.MonkeyPatch) -> None:

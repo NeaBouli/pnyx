@@ -2,6 +2,7 @@
 Diavgeia Decision Scraper — fetches decisions and upserts into diavgeia_decisions.
 Links to dimos/periferia via dimos_diavgeia_orgs mapping.
 """
+import hashlib
 import logging
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -26,6 +27,7 @@ class ScrapeResult:
     inserted: int = 0
     updated: int = 0
     skipped: int = 0
+    failed: int = 0
     errors: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict:
@@ -34,6 +36,7 @@ class ScrapeResult:
             "inserted": self.inserted,
             "updated": self.updated,
             "skipped": self.skipped,
+            "failed": self.failed,
             "errors": self.errors,
         }
 
@@ -198,7 +201,11 @@ async def scrape_decisions(
                         else:
                             result.updated += 1
                     except Exception as e:
-                        result.skipped += 1
+                        # A DB-rejected row is a failure, not a benign skip —
+                        # keep the two counters independent so `failed` stays
+                        # truthful instead of silently reporting 0 whenever
+                        # skipped == len(errors).
+                        result.failed += 1
                         result.errors.append(f"Upsert failed: {type(e).__name__}")
                         logger.error("Diavgeia upsert error=%s", type(e).__name__)
 
@@ -207,11 +214,12 @@ async def scrape_decisions(
 
         return result
     except Exception as exc:
+        result.failed += 1
         result.errors.append(f"Scrape failed: {type(exc).__name__}")
         raise
     finally:
         logger.info("[DIAVGEIA] fetched=%d skipped=%d failed=%d",
-                    result.fetched, result.skipped, len(result.errors) - result.skipped)
+                    result.fetched, result.skipped, result.failed)
 
 
 # ─── NEA-199: Diavgeia → parliament_bills Pipeline ──────────────────────────
@@ -327,6 +335,7 @@ async def convert_decisions_to_bills(session: AsyncSession) -> dict:
 
     created = 0
     skipped = 0
+    rejected = 0
     labels = ImportOrgLabels(resolve_org_label)
 
     for row in rows:
@@ -336,15 +345,11 @@ async def convert_decisions_to_bills(session: AsyncSession) -> dict:
             skipped += 1
             continue
 
-        # Full ADA, not a 12-char prefix: diavgeia_decisions.ada is unique
-        # and up to 32 chars (avg length ~12.6 in production), so truncating
-        # to 12 can collide two distinct ADAs onto the same bill_id primary
-        # key. Confirmed in production: one such colliding pair exists today,
-        # and the one logged "[NEA-199] Conversion error=IntegrityError" in
-        # the last 7 days matches exactly this collision — a specific
-        # unconverted Α.2 row whose truncated id already belongs to an
-        # already-converted bill, so it fails on every run, forever.
-        bill_id = f"DIAV-{ada}"
+        # Hash the full ADA: a prefix loses uniqueness, while a raw ADA can
+        # still collide with a legacy truncated id. The new 45-char ids fit
+        # String(50) and cannot overlap those shorter legacy ids. Existing
+        # ids stay unchanged; the full diavgeia_ada still provides dedup.
+        bill_id = f"DIAV-{hashlib.sha256(ada.encode('utf-8')).hexdigest()[:40]}"
         gov, dimos_id, periferia_id = _canonical_bill_scope(
             gov_level,
             dimos_id,
@@ -380,15 +385,18 @@ async def convert_decisions_to_bills(session: AsyncSession) -> dict:
             # previous session.rollback() here discarded the WHOLE
             # accumulated, uncommitted batch on a single bad row — while
             # `created` kept counting the now-reverted rows as successes.
-            # This is the confirmed cause of the catalogue staying frozen
-            # for weeks despite continuous raw ingestion.
             async with session.begin_nested():
                 session.add(bill)
                 await session.flush()
             created += 1
             logger.info("[NEA-199] Created bill %s from ADA %s", bill_id, ada)
         except Exception as e:
-            skipped += 1
+            # A DB-rejected row (constraint/PK) is a real failure, not the
+            # benign "subject too short" skip above — keep them in separate
+            # counters so a permanently failing row stays observable
+            # (admin payload, scheduler degraded signal) instead of looking
+            # identical to an ordinary skip.
+            rejected += 1
             logger.warning("[NEA-199] Conversion error=%s", type(e).__name__)
 
     if created > 0 or scope_synced > 0:
@@ -397,6 +405,7 @@ async def convert_decisions_to_bills(session: AsyncSession) -> dict:
     stats = {
         "created": created,
         "skipped": skipped,
+        "rejected": rejected,
         "scope_synced": scope_synced,
         "total_checked": len(rows),
     }

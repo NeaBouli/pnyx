@@ -65,6 +65,7 @@ def test_attribution_fields_preserve_provenance_date_and_do_not_invent_local_ori
     assert parliament_attribution_fields(imported) == {
         'source': 'PARLIAMENT', 'parliament_url': imported.parliament_url,
         'official_source_url': None, 'created_at': '2026-01-01T23:30:00',
+        'submitted_date': None,
     }
     local = SimpleNamespace(source='PARLIAMENT', parliament_url=None, created_at=None, summary_long_el=None)
     assert parliament_attribution_fields(local)['parliament_url'] is None

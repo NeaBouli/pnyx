@@ -167,11 +167,8 @@ export interface Bill {
   source?: string | null;
   source_last_success?: string | null;
   created_at?: string | null;
-  // Official submission date, when the backend supplies it. Not yet
-  // serialized by GET /api/v1/bills or /api/v1/bills/{id} as of this fix
-  // (apps/api/routers/parliament.py BillSummary/BillDetail) — see
-  // ParliamentAttribution.tsx, which prefers this and falls back to
-  // created_at (truthfully labelled) until the backend exposes it.
+  // Bill-specific source date. Older API responses may omit it; the
+  // attribution component labels its created_at fallback as "date added".
   submitted_date?: string | null;
   source_blocked?: boolean;
   source_stale?: boolean;
@@ -424,6 +421,7 @@ export async function fetchVoteStatus(
 
 export interface BillResults {
   created_at?: string | null;
+  submitted_date?: string | null;
   source_last_success?: string | null;
   bill_id: string;
   title_el: string;
