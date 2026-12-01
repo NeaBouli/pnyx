@@ -121,7 +121,7 @@ APPROVED_WIKI_INVENTORY_HASH = {
     "docs/wiki/index.html": "ad0c2211c3787564029b42214b5c979adfc643ebd07f339585117d0e3bcd3ee1",  # T-9047/T-9048: named code region, contrast, headings and document language; T-9106: legal-modal claims text
     "docs/wiki/modules.html": "dee125fdcee6c374909982e6559fe913a08e9a286c9422f189631254af4321a5",  # T-9148: reviewed EL/EN AI wording
     "docs/wiki/privacy.html": "8f41fb87b6a8c53a52721b8c386134b14f3225bce6cae747fca539ea71034412",  # T-9106: EVA claims (keys, pseudonymous votes, demographics, email/newsletter)
-    "docs/wiki/roadmap.html": "be40acbdae02749d557a317e8e5471bbb6332755b0c32b7db89bc517ee6d7f74",  # 2026-11-30: Google Play public listing wording
+    "docs/wiki/roadmap.html": "1cacaf35dfdd904a2e9d7080364a507778550c269a488a24288abfea7b7a3334",  # 2026-12-01: owner-requested planned Alpha Self-SMS assessment (#790)
     "docs/wiki/security.html": "bae405a791e025495cccf82f34c35fe11f33c613190d98af6308645843a4349c",  # T-9127: OPEN_END voting closed
     "docs/wiki/whitepaper.html": "01903972f484ef5627d94290e353af5dfdbe5d5ffc6a343a442bf0ae80c66802",  # T-9127: OPEN_END voting closed
     "docs/wiki/zk-voting.html": "650a3e85f98db88751c2702229eb016cc722206758da1a03fa7af73e5914af9c",

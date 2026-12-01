@@ -26,8 +26,8 @@ MIN_REQUIRED_VERSION_CODE_BY_CHANNEL = {
 }
 FORCE_UPDATE = False
 
-RELEASE_NOTES_EL = "v1.0.39 — Οι ημερομηνίες νομοσχεδίων εμφανίζουν τη σωστή ημερομηνία κατάθεσης ανά νομοσχέδιο, διαχωρισμένη από το χρονικό της δημοσκόπησης."
-RELEASE_NOTES_EN = "v1.0.39 — Bill dates now show the correct per-bill submission date, separated from the poll timestamp."
+RELEASE_NOTES_EL = "v1.0.39 — Οι ημερομηνίες νομοσχεδίων εμφανίζουν τη σωστή ημερομηνία κατάθεσης ανά νομοσχέδιο, χωριστά από τον χρόνο ανανέωσης της πηγής."
+RELEASE_NOTES_EN = "v1.0.39 — Bill dates now show the correct per-bill submission date, separate from the source refresh timestamp."
 
 FDROID_URL = "https://f-droid.org/packages/ekklesia.gr/"
 # Official public Google Play listing.

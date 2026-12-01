@@ -204,7 +204,7 @@ Source snapshot **2026-10-31**: [generated facts and cost basis](docs/project-fa
 | Phase | Trigger | Status |
 |---|---|---|
 | **Beta** | Now | Active |
-| **Alpha 0.1** | 500 users + 3 NGOs + all official verification gates | Upcoming: holder-authenticated OAuth or fresh challenge-bound QR/eSeal verification is designed in [GH#141](https://github.com/NeaBouli/pnyx/issues/141). It requires an official integration, DPIA, credential-migration design, independent security/privacy review and a sandbox canary; it is not live in Beta |
+| **Alpha 0.1** | 500 users + 3 NGOs + all official verification gates | Upcoming: holder-authenticated OAuth or fresh challenge-bound QR/eSeal verification is designed in [GH#141](https://github.com/NeaBouli/pnyx/issues/141). It requires an official integration, DPIA, credential-migration design, independent security/privacy review and a sandbox canary; it is not live in Beta. Planned local SIM/phone-number verification ([Self-SMS #790](https://github.com/NeaBouli/pnyx/issues/790)) also requires feasibility, security and privacy assessment before implementation |
 | **V1 evolution** | ZK Voting (Semaphore) + Federation | Guarded Parliament rollout paused since 2026-10-03 (security review); ZK Arweave auto-publication (eligible public Parliament scopes, min group size 5) paused with it |
 | **Platform V2 / Minima** | Gated parallel research; V1 stays production | Phase 0 architecture complete; Maxima delivery, Minima root anchoring, mobile budgets and cryptographic compatibility must pass synthetic PoCs before implementation ([GH#216](https://github.com/NeaBouli/pnyx/issues/216)) |
 
@@ -223,9 +223,7 @@ production rollout.
 
 Planned local SIM/phone-number possession check (Self-SMS), [GH#790](https://github.com/NeaBouli/pnyx/issues/790).
 Feasibility, security and privacy assessment required before implementation.
-This is an Alpha-stage idea, not a shipped feature: it would not by itself
-prove a trusted server-side proof from a local device flag, and it does not
-change the current HLR verification flow.
+This planned Alpha feature is not implemented and does not change the current HLR verification flow.
 
 ---
 

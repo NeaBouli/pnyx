@@ -62,7 +62,7 @@ The URL and checksum above identify the signed Direct APK attached to the
 [v1.0.38 GitHub release](https://github.com/NeaBouli/pnyx/releases/tag/v1.0.38).
 Historical v1.0.33 artifact/build/signature and Play Closed Testing evidence is
 recorded in [the vC62 release receipt](../operations/ANDROID_V62_RELEASE_2026-10-06.md).
-Google Play production access remains pending. F-Droid builds independently and
+Google Play v1.0.38/vC67 is publicly available. F-Droid builds independently and
 may trail the Direct release.
 
 ### v1.0.39 / versionCode 68 — candidate, not yet published

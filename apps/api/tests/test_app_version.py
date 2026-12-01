@@ -29,10 +29,10 @@ def test_api_announces_only_the_published_release() -> None:
     assert app_version.LATEST_VERSION == "1.0.39"
     assert app_version.LATEST_VERSION_CODE == 68
     assert app_version.RELEASE_NOTES_EL == (
-        "v1.0.39 — Οι ημερομηνίες νομοσχεδίων εμφανίζουν τη σωστή ημερομηνία κατάθεσης ανά νομοσχέδιο, διαχωρισμένη από το χρονικό της δημοσκόπησης."
+        "v1.0.39 — Οι ημερομηνίες νομοσχεδίων εμφανίζουν τη σωστή ημερομηνία κατάθεσης ανά νομοσχέδιο, χωριστά από τον χρόνο ανανέωσης της πηγής."
     )
     assert app_version.RELEASE_NOTES_EN == (
-        "v1.0.39 — Bill dates now show the correct per-bill submission date, separated from the poll timestamp."
+        "v1.0.39 — Bill dates now show the correct per-bill submission date, separate from the source refresh timestamp."
     )
 
 
