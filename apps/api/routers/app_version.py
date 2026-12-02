@@ -11,8 +11,11 @@ from routers.identity import identity_key_check_enabled, identity_rotate_enabled
 router = APIRouter(prefix="/api/v1/app", tags=["App Version"])
 
 # Hardcoded — bei neuem Release hier anpassen
-LATEST_VERSION = "1.0.38"
-LATEST_VERSION_CODE = 67
+# Announce this release only after the Direct APK checksum is verified and
+# Google Play production availability is confirmed. API rollout is held
+# separately while the store review is pending.
+LATEST_VERSION = "1.0.40"
+LATEST_VERSION_CODE = 69
 # v1.0.33 signs vote-status reads and uses v2 evaluations. F-Droid adds
 # an ABI digit (1-4) to the base code; keep the scalar for legacy clients.
 MIN_REQUIRED_VERSION_CODE = 62
@@ -23,13 +26,13 @@ MIN_REQUIRED_VERSION_CODE_BY_CHANNEL = {
 }
 FORCE_UPDATE = False
 
-RELEASE_NOTES_EL = "v1.0.38 — Στις Ρυθμίσεις επιλέγετε αν η κανονική ψήφος και η διόρθωσή της χρειάζονται επιβεβαίωση στη συσκευή. Μπορείτε να ψηφίσετε με επαληθευμένη ταυτότητα και σε συσκευή χωρίς ασφαλές κλείδωμα οθόνης."
-RELEASE_NOTES_EN = "v1.0.38 — Choose in Settings whether to confirm regular votes and corrections on your device. Verified users can vote on devices without a secure screen lock."
+RELEASE_NOTES_EL = "v1.0.40 — Οι ημερομηνίες νομοσχεδίων εμφανίζουν τη σωστή ημερομηνία κατάθεσης ανά νομοσχέδιο, χωριστά από τον χρόνο ανανέωσης της πηγής."
+RELEASE_NOTES_EN = "v1.0.40 — Bill dates now show the correct per-bill submission date, separate from the source refresh timestamp."
 
 FDROID_URL = "https://f-droid.org/packages/ekklesia.gr/"
 # Official public Google Play listing.
 PLAYSTORE_URL = "https://play.google.com/store/apps/details?id=ekklesia.gr"
-DIRECT_APK_URL = "https://github.com/NeaBouli/pnyx/releases/download/v1.0.38/ekklesia-v1.0.38-vC67-DIRECT.apk"
+DIRECT_APK_URL = "https://github.com/NeaBouli/pnyx/releases/download/v1.0.40/ekklesia-v1.0.40-vC69-DIRECT.apk"
 
 
 @router.get("/version")

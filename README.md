@@ -192,9 +192,9 @@ Source snapshot **2026-10-31**: [generated facts and cost basis](docs/project-fa
 
 | Channel | Status | Link |
 |---|---|---|
-| Direct APK | v1.0.38 / vC67 available with a verified checksum | [Download APK](https://github.com/NeaBouli/pnyx/releases/download/v1.0.38/ekklesia-v1.0.38-vC67-DIRECT.apk) |
-| Google Play | v1.0.38 / vC67 publicly available. | [Get it on Google Play](https://play.google.com/store/apps/details?id=ekklesia.gr) ([Closed Testing join link](https://play.google.com/apps/testing/ekklesia.gr)) |
-| GitHub Release | v1.0.38 source tag, Direct APK and checksums | [Release](https://github.com/NeaBouli/pnyx/releases/tag/v1.0.38) |
+| Direct APK | v1.0.40 / vC69 available with a verified checksum | [Download APK](https://github.com/NeaBouli/pnyx/releases/download/v1.0.40/ekklesia-v1.0.40-vC69-DIRECT.apk) |
+| Google Play | v1.0.40 / vC69 publicly available. | [Get it on Google Play](https://play.google.com/store/apps/details?id=ekklesia.gr) ([Closed Testing join link](https://play.google.com/apps/testing/ekklesia.gr)) |
+| GitHub Release | v1.0.40 source tag, Direct APK and checksums | [Release](https://github.com/NeaBouli/pnyx/releases/tag/v1.0.40) |
 | F-Droid | v1.0.38 independently built and signed by F-Droid. Version codes 671–674 correspond to the four Android architectures. | [F-Droid](https://f-droid.org/packages/ekklesia.gr/) |
 
 ---
@@ -204,7 +204,7 @@ Source snapshot **2026-10-31**: [generated facts and cost basis](docs/project-fa
 | Phase | Trigger | Status |
 |---|---|---|
 | **Beta** | Now | Active |
-| **Alpha 0.1** | 500 users + 3 NGOs + all official verification gates | Upcoming: holder-authenticated OAuth or fresh challenge-bound QR/eSeal verification is designed in [GH#141](https://github.com/NeaBouli/pnyx/issues/141). It requires an official integration, DPIA, credential-migration design, independent security/privacy review and a sandbox canary; it is not live in Beta |
+| **Alpha 0.1** | 500 users + 3 NGOs + all official verification gates | Upcoming: holder-authenticated OAuth or fresh challenge-bound QR/eSeal verification is designed in [GH#141](https://github.com/NeaBouli/pnyx/issues/141). It requires an official integration, DPIA, credential-migration design, independent security/privacy review and a sandbox canary; it is not live in Beta. Planned local SIM/phone-number verification ([Self-SMS #790](https://github.com/NeaBouli/pnyx/issues/790)) also requires feasibility, security and privacy assessment before implementation |
 | **V1 evolution** | ZK Voting (Semaphore) + Federation | Guarded Parliament rollout paused since 2026-10-03 (security review); ZK Arweave auto-publication (eligible public Parliament scopes, min group size 5) paused with it |
 | **Platform V2 / Minima** | Gated parallel research; V1 stays production | Phase 0 architecture complete; Maxima delivery, Minima root anchoring, mobile budgets and cryptographic compatibility must pass synthetic PoCs before implementation ([GH#216](https://github.com/NeaBouli/pnyx/issues/216)) |
 
@@ -220,6 +220,10 @@ The proposed Minima-based platform generation is documented in
 [Ekklesia Platform V2 on Minima](docs/architecture/EKKLESIA_V2_MINIMA.md). It is
 a separate gated track and does not authorize changes to the V1 runtime or a
 production rollout.
+
+Planned local SIM/phone-number possession check (Self-SMS), [GH#790](https://github.com/NeaBouli/pnyx/issues/790).
+Feasibility, security and privacy assessment required before implementation.
+This planned Alpha feature is not implemented and does not change the current HLR verification flow.
 
 ---
 

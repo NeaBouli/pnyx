@@ -46,22 +46,24 @@ Post-publication validation:
 
 ## ekklesia mobile
 
+Status: **Direct release v1.0.40 / versionCode 69**. Google Play and F-Droid availability is tracked independently below.
+
 | Field | Value |
 |---|---|
-| Version | 1.0.38 |
-| versionCode | 67 |
+| Version | 1.0.40 |
+| versionCode | 69 |
 | Package | ekklesia.gr |
-| Direct APK SHA-256 | `33a1748afc19b421635e321681eeb7c678145dc293bab40917cee4b89c6a3db5` |
-| Canonical APK URL | `https://github.com/NeaBouli/pnyx/releases/download/v1.0.38/ekklesia-v1.0.38-vC67-DIRECT.apk` |
+| Direct APK SHA-256 | `be8534df9243e85ee75c4cf41b0784a82b99f5abd33675425153f62033174f65` |
+| Canonical APK URL | `https://github.com/NeaBouli/pnyx/releases/download/v1.0.40/ekklesia-v1.0.40-vC69-DIRECT.apk` |
 | Server alias | `https://ekklesia.gr/download/ekklesia-latest.apk` follows the Direct APK after the corresponding web rollout (web `next.config.mjs`) |
-| Includes | On-device confirmation is configurable in Settings for regular signed votes and corrections. Verified users can vote on a device without a secure screen lock. |
+| Includes | Per-bill submission dates shown separately from source refresh time; Android packaging and WebSocket dependency maintenance. Existing configurable on-device vote confirmation is retained. |
 
 The URL and checksum above identify the signed Direct APK attached to the
-[v1.0.38 GitHub release](https://github.com/NeaBouli/pnyx/releases/tag/v1.0.38).
+[v1.0.40 GitHub release](https://github.com/NeaBouli/pnyx/releases/tag/v1.0.40).
 Historical v1.0.33 artifact/build/signature and Play Closed Testing evidence is
 recorded in [the vC62 release receipt](../operations/ANDROID_V62_RELEASE_2026-10-06.md).
-Google Play production access remains pending. F-Droid builds independently and
-may trail the Direct release.
+Google Play is publicly available; the v1.0.40 update is pending publication.
+F-Droid currently offers v1.0.38 (codes 671–674) and builds and signs updates independently.
 
 Android treats the Direct, Google Play and F-Droid builds as separate signing
 channels. Installing one channel over another can therefore report a package
@@ -70,13 +72,13 @@ their installed channel. Changing channel requires uninstalling the installed
 copy first and then verifying again because the private voting key is stored
 only on that device installation.
 
-Post-publication validation command for the canonical v1.0.38 asset:
+Post-publication validation command for the canonical v1.0.40 Direct asset:
 
 ```bash
 (
   set -euo pipefail
-  expected='33a1748afc19b421635e321681eeb7c678145dc293bab40917cee4b89c6a3db5'
-  actual="$(curl -fsSL https://github.com/NeaBouli/pnyx/releases/download/v1.0.38/ekklesia-v1.0.38-vC67-DIRECT.apk | sha256sum | awk '{print $1}')"
+  expected='be8534df9243e85ee75c4cf41b0784a82b99f5abd33675425153f62033174f65'
+  actual="$(curl -fsSL https://github.com/NeaBouli/pnyx/releases/download/v1.0.40/ekklesia-v1.0.40-vC69-DIRECT.apk | sha256sum | awk '{print $1}')"
   test "$actual" = "$expected"
   printf 'APK SHA256 verified: %s\n' "$actual"
 )
