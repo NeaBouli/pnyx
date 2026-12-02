@@ -117,11 +117,11 @@ APPROVED_WIKI_INVENTORY_HASH = {
     "docs/wiki/contributing.html": "ce5f0381727ea54d45929c4d919150dc90a2d8c772505d5d17241c90165c257f",
     "docs/wiki/database.html": "221900a3a53767262512e6f23b7c124df006c9287d81f56f86840150ed9b4900",
     "docs/wiki/delete-account.html": "a62e22bd83f648660cb5b53d3beaf25f0c0270e50b722459278f87391e14cacd",  # T-9106: EVA claims (keys, pseudonymous votes, demographics, email/newsletter)
-    "docs/wiki/faq.html": "34cf5ef0067ae11fa052468f28714b821142b92c681b21964dcf0ee5019c592b",  # 2026-11-30: Google Play public listing wording (visible text + JSON-LD)
+    "docs/wiki/faq.html": "62be32dd7e98b613b768ef18d9888a237e1d1a3387e8a4d761091d6cb2bd7f27",  # 2026-12-02: owner-authorized Direct69 release copy; Alpha Self-SMS remains planned assessment only
     "docs/wiki/index.html": "ad0c2211c3787564029b42214b5c979adfc643ebd07f339585117d0e3bcd3ee1",  # T-9047/T-9048: named code region, contrast, headings and document language; T-9106: legal-modal claims text
     "docs/wiki/modules.html": "dee125fdcee6c374909982e6559fe913a08e9a286c9422f189631254af4321a5",  # T-9148: reviewed EL/EN AI wording
     "docs/wiki/privacy.html": "8f41fb87b6a8c53a52721b8c386134b14f3225bce6cae747fca539ea71034412",  # T-9106: EVA claims (keys, pseudonymous votes, demographics, email/newsletter)
-    "docs/wiki/roadmap.html": "1cacaf35dfdd904a2e9d7080364a507778550c269a488a24288abfea7b7a3334",  # 2026-12-01: owner-requested planned Alpha Self-SMS assessment (#790)
+    "docs/wiki/roadmap.html": "ceafb484c8ebab434b3a94f07f37c256b2b72c35cdf14bc3adfbebdee9b2e422",  # 2026-12-02: owner-authorized Direct69 release copy; Alpha Self-SMS remains planned assessment only
     "docs/wiki/security.html": "bae405a791e025495cccf82f34c35fe11f33c613190d98af6308645843a4349c",  # T-9127: OPEN_END voting closed
     "docs/wiki/whitepaper.html": "01903972f484ef5627d94290e353af5dfdbe5d5ffc6a343a442bf0ae80c66802",  # T-9127: OPEN_END voting closed
     "docs/wiki/zk-voting.html": "650a3e85f98db88751c2702229eb016cc722206758da1a03fa7af73e5914af9c",

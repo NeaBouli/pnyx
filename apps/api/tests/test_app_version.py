@@ -26,13 +26,13 @@ def test_mobile_build_metadata_is_consistent() -> None:
 
 
 def test_api_announces_only_the_published_release() -> None:
-    assert app_version.LATEST_VERSION == "1.0.39"
-    assert app_version.LATEST_VERSION_CODE == 68
+    assert app_version.LATEST_VERSION == "1.0.40"
+    assert app_version.LATEST_VERSION_CODE == 69
     assert app_version.RELEASE_NOTES_EL == (
-        "v1.0.39 — Οι ημερομηνίες νομοσχεδίων εμφανίζουν τη σωστή ημερομηνία κατάθεσης ανά νομοσχέδιο, χωριστά από τον χρόνο ανανέωσης της πηγής."
+        "v1.0.40 — Οι ημερομηνίες νομοσχεδίων εμφανίζουν τη σωστή ημερομηνία κατάθεσης ανά νομοσχέδιο, χωριστά από τον χρόνο ανανέωσης της πηγής."
     )
     assert app_version.RELEASE_NOTES_EN == (
-        "v1.0.39 — Bill dates now show the correct per-bill submission date, separate from the source refresh timestamp."
+        "v1.0.40 — Bill dates now show the correct per-bill submission date, separate from the source refresh timestamp."
     )
 
 
@@ -44,8 +44,8 @@ async def test_app_version_direct_apk_url_points_to_file() -> None:
     assert response.status_code == 200
     data = response.json()
     assert data["direct_apk_url"] == (
-        "https://github.com/NeaBouli/pnyx/releases/download/v1.0.39/"
-        "ekklesia-v1.0.39-vC68-DIRECT.apk"
+        "https://github.com/NeaBouli/pnyx/releases/download/v1.0.40/"
+        "ekklesia-v1.0.40-vC69-DIRECT.apk"
     )
     assert not data["direct_apk_url"].endswith("/download/")
     assert data["playstore_url"] == "https://play.google.com/store/apps/details?id=ekklesia.gr"
@@ -65,8 +65,8 @@ async def test_minimum_version_contract_preserves_legacy_and_fdroid_code_schemes
     }
     # Do not force all supported clients (including F-Droid 621-624) to update.
     assert data["force_update"] is False
-    assert data["latest_version"] == "1.0.39"
-    assert data["latest_version_code"] == 68
+    assert data["latest_version"] == "1.0.40"
+    assert data["latest_version_code"] == 69
     for channel in ("direct", "play"):
         minimum = data["min_required_version_code_by_channel"][channel]
         assert 61 < minimum <= 62 <= 66
@@ -86,8 +86,8 @@ async def test_legacy_version_download_url_matches_direct_apk_file() -> None:
     assert response.status_code == 200
     data = response.json()
     assert data["downloadUrl"] == (
-        "https://github.com/NeaBouli/pnyx/releases/download/v1.0.39/"
-        "ekklesia-v1.0.39-vC68-DIRECT.apk"
+        "https://github.com/NeaBouli/pnyx/releases/download/v1.0.40/"
+        "ekklesia-v1.0.40-vC69-DIRECT.apk"
     )
     assert not data["downloadUrl"].endswith("/download/")
     assert data["playStoreUrl"] == "https://play.google.com/store/apps/details?id=ekklesia.gr"
