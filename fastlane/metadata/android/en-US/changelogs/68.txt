@@ -1,0 +1,1 @@
+Fixed each bill's shown date: it now displays the official submission date, or, when that is missing, the date it was added, clearly labelled — no longer the source's shared polling time for every bill.

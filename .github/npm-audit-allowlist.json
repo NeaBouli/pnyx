@@ -1,4 +1,317 @@
 {
   "comment": "Scoped npm audit exceptions, matched on the exact (id, package, workspace) tuple. Every entry needs approved_by (not PENDING), approved_on, approval_source, a reason and review_by (YYYY-MM-DD, at most 60 days after approval). Invalid, unapproved or expired entries fail the gate.",
-  "entries": []
+  "entries": [
+    {
+      "id": "GHSA-3wwj-8j6r-q339",
+      "package": "tar",
+      "workspaces": [
+        "apps/mobile"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-3wwj-8j6r-q339",
+      "package": "tar",
+      "workspaces": [
+        "apps/representative"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-4pf9-5fpx-xmr6",
+      "package": "tar",
+      "workspaces": [
+        "apps/mobile"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-4pf9-5fpx-xmr6",
+      "package": "tar",
+      "workspaces": [
+        "apps/representative"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-7c32-79xj-j3jp",
+      "package": "tar",
+      "workspaces": [
+        "apps/mobile"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-7c32-79xj-j3jp",
+      "package": "tar",
+      "workspaces": [
+        "apps/representative"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-ffhw-4r4q-5cwv",
+      "package": "tar",
+      "workspaces": [
+        "apps/mobile"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-ffhw-4r4q-5cwv",
+      "package": "tar",
+      "workspaces": [
+        "apps/representative"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-gvrf-jx37-rjv5",
+      "package": "tar",
+      "workspaces": [
+        "apps/mobile"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-gvrf-jx37-rjv5",
+      "package": "tar",
+      "workspaces": [
+        "apps/representative"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-hqgx-p3r3-2cfg",
+      "package": "tar",
+      "workspaces": [
+        "apps/mobile"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-hqgx-p3r3-2cfg",
+      "package": "tar",
+      "workspaces": [
+        "apps/representative"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-jmj2-9c5q-vw73",
+      "package": "tar",
+      "workspaces": [
+        "apps/mobile"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-jmj2-9c5q-vw73",
+      "package": "tar",
+      "workspaces": [
+        "apps/representative"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-mhqm-9wj8-w7r4",
+      "package": "tar",
+      "workspaces": [
+        "apps/mobile"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-mhqm-9wj8-w7r4",
+      "package": "tar",
+      "workspaces": [
+        "apps/representative"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-mpg7-vg3p-wc3m",
+      "package": "tar",
+      "workspaces": [
+        "apps/mobile"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-mpg7-vg3p-wc3m",
+      "package": "tar",
+      "workspaces": [
+        "apps/representative"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-ph3c-p786-j4rp",
+      "package": "tar",
+      "workspaces": [
+        "apps/mobile"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-ph3c-p786-j4rp",
+      "package": "tar",
+      "workspaces": [
+        "apps/representative"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-qv2w-fc3h-pm27",
+      "package": "tar",
+      "workspaces": [
+        "apps/mobile"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-qv2w-fc3h-pm27",
+      "package": "tar",
+      "workspaces": [
+        "apps/representative"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-rgjp-p5j7-w36x",
+      "package": "tar",
+      "workspaces": [
+        "apps/mobile"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-rgjp-p5j7-w36x",
+      "package": "tar",
+      "workspaces": [
+        "apps/representative"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-wpwg-r92p-fjjh",
+      "package": "tar",
+      "workspaces": [
+        "apps/mobile"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-wpwg-r92p-fjjh",
+      "package": "tar",
+      "workspaces": [
+        "apps/representative"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    }
+  ]
 }

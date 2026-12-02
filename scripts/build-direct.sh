@@ -14,7 +14,7 @@ echo "sdk.dir=$HOME/Library/Android/sdk" > android/local.properties
 python3 ../../scripts/patches/patch-android-manifest-package.py android/app/src/main/AndroidManifest.xml ekklesia.gr
 python3 ../../scripts/patches/patch-play-flavors.py android/app/build.gradle
 cd android
-./gradlew assembleDirectRelease
+./gradlew --no-daemon --max-workers=2 assembleDirectRelease
 
 APK="app/build/outputs/apk/direct/release/app-direct-release.apk"
 echo ""
