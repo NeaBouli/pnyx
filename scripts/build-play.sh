@@ -27,7 +27,7 @@ python3 "$SCRIPT_DIR/patches/patch-android-manifest-package.py" android/app/src/
 python3 "$SCRIPT_DIR/patches/patch-play-flavors.py" android/app/build.gradle
 
 cd android
-./gradlew bundlePlayRelease
+./gradlew --no-daemon --max-workers=2 bundlePlayRelease
 
 AAB="app/build/outputs/bundle/playRelease/app-play-release.aab"
 echo ""
