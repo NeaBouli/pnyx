@@ -312,6 +312,54 @@
       "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of all 13 known tar build-tool advisories through 2026-12-09",
       "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
       "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-9hmx-4f52-v64x",
+      "package": "tar",
+      "workspaces": [
+        "apps/mobile"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of the two additional tar advisories (15 total) through 2026-12-09; requested high-priority remediation ticket #798",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-9hmx-4f52-v64x",
+      "package": "tar",
+      "workspaces": [
+        "apps/representative"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of the two additional tar advisories (15 total) through 2026-12-09; requested high-priority remediation ticket #798",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-xm6h-2993-3ch9",
+      "package": "tar",
+      "workspaces": [
+        "apps/mobile"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of the two additional tar advisories (15 total) through 2026-12-09; requested high-priority remediation ticket #798",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
+    },
+    {
+      "id": "GHSA-xm6h-2993-3ch9",
+      "package": "tar",
+      "workspaces": [
+        "apps/representative"
+      ],
+      "approved_by": "Gio",
+      "approved_on": "2026-12-02",
+      "approval_source": "Gio, Ekklesia Codex chat, 2026-12-02: explicit approval of the two additional tar advisories (15 total) through 2026-12-09; requested high-priority remediation ticket #798",
+      "reason": "Temporary owner-reviewed build-tool exception only: Expo SDK54 CLI requires tar7 Node-stream extraction APIs; tar8 removes them. Official Expo templates only; the tar extraction package is absent from the checked Android release bundle; Expo CLI contributes a Metro require runtime shim, not the tar extraction code. No arbitrary archive input or application runtime extraction. Must migrate/resolve before review_by.",
+      "review_by": "2026-12-09"
     }
   ]
 }
