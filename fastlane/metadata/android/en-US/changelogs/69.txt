@@ -1,0 +1,1 @@
+Carries forward the bill date fix from the previous release. Maintenance update: strengthened dependency security (WebSocket).

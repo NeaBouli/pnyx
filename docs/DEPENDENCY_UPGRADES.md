@@ -45,3 +45,34 @@
 - The security workflow ignores only these two advisories. Remove them when
   an upstream Arweave client release drops the dependency or when MOD-08 moves
   to a maintained client.
+
+## tar build-tool exception (Android v69, 2026-12-02 → 2026-12-09)
+
+- Expo SDK 54's CLI (`apps/mobile/node_modules/expo/node_modules/@expo/cli`)
+  requires the Node-stream extraction APIs that all 13 known high-severity
+  `tar@7` advisories affect: `GHSA-3wwj-8j6r-q339`, `GHSA-4pf9-5fpx-xmr6`,
+  `GHSA-7c32-79xj-j3jp`, `GHSA-ffhw-4r4q-5cwv`, `GHSA-gvrf-jx37-rjv5`,
+  `GHSA-hqgx-p3r3-2cfg`, `GHSA-jmj2-9c5q-vw73`, `GHSA-mhqm-9wj8-w7r4`,
+  `GHSA-mpg7-vg3p-wc3m`, `GHSA-ph3c-p786-j4rp`, `GHSA-qv2w-fc3h-pm27`,
+  `GHSA-rgjp-p5j7-w36x`, `GHSA-wpwg-r92p-fjjh`. `tar@8` removes those APIs, so
+  upgrading is a compatible migration, not a drop-in bump.
+- `scripts/build-play.sh` and `scripts/build-direct.sh` only run `expo
+  prebuild --platform android --clean` against the official Expo template
+  (no arbitrary/third-party archive input). The `tar` extraction package
+  itself is absent from the checked Android release bundle (AAB/APK);
+  reachability analysis (`docs/agent-bridge/TAR_RUNTIME_REACHABILITY_20261202.json`)
+  found zero `tar` sources mapped into the Hermes bundle for source commit
+  `81aa7bed995f35311bb3057ff02121f489493434`. One Expo CLI file **is** bundled
+  (`node_modules/expo/node_modules/@expo/cli/build/metro-require/require.js`,
+  a Metro `require()` runtime shim) — this is not a blanket "Expo CLI is
+  absent from the bundle" claim, only that the `tar` extraction code path
+  specifically is not reachable.
+- `.github/npm-audit-allowlist.json` carries exactly these 13 GHSA IDs × 2
+  workspaces (`apps/mobile`, `apps/representative`, 26 tuples total) as a
+  build-tool-only exception, `approved_by: "Gio"`, `review_by: "2026-12-09"`.
+  Extended from an initial 6-ID/12-tuple draft to the full known 13-ID set
+  after Gio's explicit follow-up approval ("Ja, gleiche Ausnahme für alle 13
+  Meldungen", Ekklesia Codex chat, 2026-12-02). No `ws` exception, no
+  moderate-severity advisory added, no other package, no SDK/Expo/React-Native
+  major bump, no blind `tar@8` override. A compatible `tar@8` migration is
+  still required before `review_by`.
