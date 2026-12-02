@@ -193,7 +193,7 @@ Source snapshot **2026-10-31**: [generated facts and cost basis](docs/project-fa
 | Channel | Status | Link |
 |---|---|---|
 | Direct APK | v1.0.40 / vC69 available with a verified checksum | [Download APK](https://github.com/NeaBouli/pnyx/releases/download/v1.0.40/ekklesia-v1.0.40-vC69-DIRECT.apk) |
-| Google Play | v1.0.38 / vC67 publicly available. | [Get it on Google Play](https://play.google.com/store/apps/details?id=ekklesia.gr) ([Closed Testing join link](https://play.google.com/apps/testing/ekklesia.gr)) |
+| Google Play | v1.0.40 / vC69 publicly available. | [Get it on Google Play](https://play.google.com/store/apps/details?id=ekklesia.gr) ([Closed Testing join link](https://play.google.com/apps/testing/ekklesia.gr)) |
 | GitHub Release | v1.0.40 source tag, Direct APK and checksums | [Release](https://github.com/NeaBouli/pnyx/releases/tag/v1.0.40) |
 | F-Droid | v1.0.38 independently built and signed by F-Droid. Version codes 671–674 correspond to the four Android architectures. | [F-Droid](https://f-droid.org/packages/ekklesia.gr/) |
 
