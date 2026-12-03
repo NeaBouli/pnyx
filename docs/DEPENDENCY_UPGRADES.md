@@ -46,41 +46,45 @@
   an upstream Arweave client release drops the dependency or when MOD-08 moves
   to a maintained client.
 
-## tar build-tool exception (Android v69, 2026-12-02 → 2026-12-09)
+## Expo archive-tool correction (#798, 2026-12-03)
 
-- Expo SDK 54's CLI (`apps/mobile/node_modules/expo/node_modules/@expo/cli`)
-  requires the Node-stream extraction APIs that all 15 known high-severity
-  `tar@7` advisories affect: `GHSA-3wwj-8j6r-q339`, `GHSA-4pf9-5fpx-xmr6`,
-  `GHSA-7c32-79xj-j3jp`, `GHSA-ffhw-4r4q-5cwv`, `GHSA-gvrf-jx37-rjv5`,
-  `GHSA-hqgx-p3r3-2cfg`, `GHSA-jmj2-9c5q-vw73`, `GHSA-mhqm-9wj8-w7r4`,
-  `GHSA-mpg7-vg3p-wc3m`, `GHSA-ph3c-p786-j4rp`, `GHSA-qv2w-fc3h-pm27`,
-  `GHSA-rgjp-p5j7-w36x`, `GHSA-wpwg-r92p-fjjh`,
-  `GHSA-9hmx-4f52-v64x`, `GHSA-xm6h-2993-3ch9`. `tar@8` removes those APIs, so
-  upgrading is a compatible migration, not a drop-in bump.
-- `scripts/build-play.sh` and `scripts/build-direct.sh` only run `expo
-  prebuild --platform android --clean` against the official Expo template
-  (no arbitrary/third-party archive input). The `tar` extraction package
-  itself is absent from the checked Android release bundle (AAB/APK);
-  reachability analysis (`docs/agent-bridge/TAR_RUNTIME_REACHABILITY_20261202.json`)
-  found zero `tar` sources mapped into the Hermes bundle for source commit
-  `81aa7bed995f35311bb3057ff02121f489493434`. One Expo CLI file **is** bundled
-  (`node_modules/expo/node_modules/@expo/cli/build/metro-require/require.js`,
-  a Metro `require()` runtime shim) — this is not a blanket "Expo CLI is
-  absent from the bundle" claim, only that the `tar` extraction code path
-  specifically is not reachable.
-- `.github/npm-audit-allowlist.json` carries exactly these 15 GHSA IDs × 2
-  workspaces (`apps/mobile`, `apps/representative`, 30 tuples total) as a
-  build-tool-only exception, `approved_by: "Gio"`, `review_by: "2026-12-09"`.
-  Extended from an initial 6-ID/12-tuple draft to the full known 13-ID set
-  after Gio's explicit follow-up approval ("Ja, gleiche Ausnahme für alle 13
-  Meldungen", Ekklesia Codex chat, 2026-12-02). No `ws` exception, no
-  moderate-severity advisory added, no other package, no SDK/Expo/React-Native
-  major bump, no blind `tar@8` override. A compatible `tar@8` migration is
-  still required before `review_by`.
+The Mobile and Representative workspaces use the local
+`vendor/tar/tar-8.1.0-pnyx.1.tgz` package as a direct dev dependency and
+`overrides.tar: "$tar"`. Root dependency indirection is required: a relative
+file path directly on the override resolves from Expo's nested CLI directory
+and can fail with ENOENT. Lockfiles are generated with npm11; clean default
+npm installation and actual Expo prebuild remain acceptance gates.
 
-- Two additional advisories were published on 2026-12-02 after the original
-  approval. Gio explicitly approved the same deadline for these two and
-  requested an important remediation ticket: **[#798](https://github.com/NeaBouli/pnyx/issues/798)**.
-  Their first patched version is tar8; no compatible non-major correction
-  is published in those advisories. This exception is not a fix. Resolve the
-  toolchain safely and remove all 30 tuples before 2026-12-09.
+The package contains the **unmodified upstream tar8.1.0 engine** and a narrow
+adapter for Expo SDK54's streaming `extract`/`x` contract. The adapter limits
+in-flight input, propagates early errors, settles cancellation, and reports
+completion only after extraction finishes. File/input extraction delegates to
+the upstream implementation; other tar8 exports are unchanged. This avoids an
+Expo/React-Native SDK major upgrade and requires no install lifecycle hook.
+
+Upstream integrity, licensing and local changes are recorded in
+`vendor/tar/UPSTREAM.md`. All330 files under `dist/` match the verified upstream
+archive. The engine is **BlueOak-1.0.0**, with its original notice retained;
+the local adapter is **MIT**. The combined package declares both licenses.
+Local version suffixes identify packaging changes and do not replace engine
+security fixes. Both CommonJS and ESM entry points preserve the narrow adapter.
+
+The fifteen tar HIGH advisories previously covered by thirty temporary tuples
+in `.github/npm-audit-allowlist.json` are addressed by the patched engine.
+Those tuples are removed only after genuine audits of both updated lockfiles
+pass without them. The scoped audit gate and its fail-closed behavior are
+unchanged. No broader exception, severity suppression or expiry extension is
+introduced; the former9December deadline is not a permanent waiver.
+
+Regression coverage includes real Expo-style extraction, traversal/truncation,
+bounded backpressure, prompt failure, cancellation and completion semantics.
+Client tests/typechecks, clean installs, audit-gate selftests and isolated
+Play/Direct Expo prebuild validate integration. Actual check results and any
+remaining release gates belong in the PR evidence; a version regex alone is
+not evidence of vulnerability remediation.
+
+This is build-tool source maintenance. Existing Play/Direct v1.0.40/code69
+artifacts and tags are immutable and are not rebuilt or changed by this fix.
+The tar extraction implementation was absent from those checked Hermes maps;
+a separate Expo Metro require shim was present. A future Android/F-Droid
+release still requires its normal release, packaging and signing checks.

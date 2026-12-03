@@ -1,0 +1,64 @@
+{
+  "name": "tar",
+  "version": "8.1.0-pnyx.1",
+  "description": "Unmodified tar 8.1.0 engine with a bounded MIT-licensed Expo SDK54 streaming-extract compatibility adapter.",
+  "author": "Isaac Z. Schlueter (upstream) / Vendetta Labs (compat shim)",
+  "license": "(BlueOak-1.0.0 AND MIT)",
+  "type": "module",
+  "main": "./compat/index.cjs",
+  "exports": {
+    "./package.json": "./package.json",
+    "./compat/sink.cjs": "./compat/sink.cjs",
+    ".": {
+      "import": {
+        "types": "./dist/esm/server/index.d.ts",
+        "default": "./compat/index.mjs"
+      },
+      "require": {
+        "types": "./dist/commonjs/server/index.d.ts",
+        "default": "./compat/index.cjs"
+      }
+    },
+    "./core": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.min.js"
+      },
+      "require": {
+        "types": "./dist/commonjs/index.d.ts",
+        "default": "./dist/commonjs/index.min.js"
+      }
+    },
+    "./core/raw": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/commonjs/index.d.ts",
+        "default": "./dist/commonjs/index.js"
+      }
+    },
+    "./raw": {
+      "import": {
+        "types": "./dist/esm/server/index.d.ts",
+        "default": "./dist/esm/server/index.js"
+      },
+      "require": {
+        "types": "./dist/commonjs/server/index.d.ts",
+        "default": "./dist/commonjs/server/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "compat",
+    "LICENSE.md",
+    "LICENSE.MIT",
+    "UPSTREAM.md",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}
