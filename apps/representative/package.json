@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.1.0",
-    "tar": "file:../../vendor/tar/tar-8.1.0-pnyx.1.tgz",
+    "tar": "file:../../vendor/tar/tar-8.1.0-pnyx.2.tgz",
     "typescript": "~5.9.2"
   },
   "overrides": {

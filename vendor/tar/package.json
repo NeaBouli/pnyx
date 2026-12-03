@@ -1,6 +1,6 @@
 {
   "name": "tar",
-  "version": "8.1.0-pnyx.1",
+  "version": "8.1.0-pnyx.2",
   "description": "Unmodified tar 8.1.0 engine with a bounded MIT-licensed Expo SDK54 streaming-extract compatibility adapter.",
   "author": "Isaac Z. Schlueter (upstream) / Vendetta Labs (compat shim)",
   "license": "(BlueOak-1.0.0 AND MIT)",

@@ -161,6 +161,42 @@ test('F3 teardown: destroy() with an error is forwarded to in-flight write callb
   assert.equal(writeErr, custom, 'outstanding write callback settled exactly once with the error');
 });
 
+test('destroy waits for in-flight extraction to settle before close', { timeout: 2000 }, async () => {
+  let entered;
+  let finishWrite;
+  const started = new Promise((resolve) => { entered = resolve; });
+  const writing = new Promise((resolve) => { finishWrite = resolve; });
+  let extractionStopped = false;
+  const fakeFn = async ({ input }) => {
+    try {
+      for await (const _chunk of input) {
+        entered();
+        await writing;
+      }
+    } finally {
+      extractionStopped = true;
+    }
+  };
+  const sink = streamingSink(fakeFn, {});
+  sink.on('error', () => {});
+  let closed = false;
+  const close = new Promise((resolve) => sink.once('close', () => {
+    closed = true;
+    resolve();
+  }));
+  sink.write(Buffer.from('a'), () => {});
+  await started;
+  sink.destroy();
+  try {
+    await new Promise(setImmediate);
+    assert.equal(closed, false, 'close must wait for extraction writes to stop');
+  } finally {
+    finishWrite();
+    await close;
+  }
+  assert.equal(extractionStopped, true, 'extraction settled before close');
+});
+
 // ---------------------------------------------------------------------------
 // Real tar@8 extraction — @expo/cli's exact pipeline
 // ---------------------------------------------------------------------------
@@ -173,7 +209,7 @@ test('extract() with no file returns a writable stream (tar@7 convention)', () =
 test('@expo/cli pipeline: stream -> transform -> extract({cwd,strip,onentry}) + finish after extraction', async () => {
   const src = mk('src');
   fs.mkdirSync(path.join(src, 'HelloWorld'), { recursive: true });
-  fs.writeFileSync(path.join(src, 'HelloWorld', 'app.txt'), 'ekklesia');
+  fs.writeFileSync(path.join(src, 'HelloWorld', 'HelloWorld.txt'), 'ekklesia');
   const archive = path.join(tmpRoot, 'template.tar');
   await tar.create({ file: archive, cwd: src }, ['HelloWorld']);
 
@@ -193,12 +229,13 @@ test('@expo/cli pipeline: stream -> transform -> extract({cwd,strip,onentry}) + 
   );
   sink.on('finish', () => {
     // finish must only fire once the file is actually on disk.
-    finished = fs.existsSync(path.join(out, 'app.txt'));
+    finished = fs.existsSync(path.join(out, 'renamed.txt'));
   });
   const transform = new PassThrough();
   await pipeline(fs.createReadStream(archive), transform, sink);
-  assert.ok(seen.includes('HelloWorld/app.txt'), 'onentry saw the original path');
-  assert.equal(fs.readFileSync(path.join(out, 'app.txt'), 'utf8'), 'ekklesia');
+  assert.ok(seen.includes('HelloWorld/HelloWorld.txt'), 'onentry saw the original path');
+  assert.equal(fs.readFileSync(path.join(out, 'renamed.txt'), 'utf8'), 'ekklesia');
+  assert.equal(fs.existsSync(path.join(out, 'HelloWorld.txt')), false, 'unmodified name must not survive the callback');
   assert.equal(finished, true, 'finish fired only after extraction completed');
 });
 

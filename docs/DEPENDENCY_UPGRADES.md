@@ -49,7 +49,7 @@
 ## Expo archive-tool correction (#798, 2026-12-03)
 
 The Mobile and Representative workspaces use the local
-`vendor/tar/tar-8.1.0-pnyx.1.tgz` package as a direct dev dependency and
+`vendor/tar/tar-8.1.0-pnyx.2.tgz` package as a direct dev dependency and
 `overrides.tar: "$tar"`. Root dependency indirection is required: a relative
 file path directly on the override resolves from Expo's nested CLI directory
 and can fail with ENOENT. Lockfiles are generated with npm11; clean default

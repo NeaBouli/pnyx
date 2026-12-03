@@ -4,7 +4,7 @@
 - npm archive integrity: `sha512-0QsCa04wk0hddEWM4hSNMtgewhgvFTW+KzMKJzsSIGO2/snEWyaD9s72p9Is8SXHvbd6sxjInzzT39/yxOWTTw==`.
 - All 330 `dist/` files inside the checked-in archive are byte-for-byte identical to that verified archive.
 - Upstream license is **BlueOak-1.0.0**, retained verbatim in `LICENSE.md`. The local compatibility adapter is under the project MIT license, retained in `LICENSE.MIT`.
-- Local changes: `compat/` streaming extraction adapter, package entry-point wiring and provenance metadata. Engine parsing/extraction/security checks are not patched. Local package version `8.1.0-pnyx.1` identifies this wrapper, not an upstream release.
+- Local changes: `compat/` streaming extraction adapter, package entry-point wiring and provenance metadata. Engine parsing/extraction/security checks are not patched. Local package version `8.1.0-pnyx.2` identifies this wrapper, not an upstream release.
 
 Do not replace the engine or extend archive APIs without revalidating provenance, bounded backpressure, early error handling, cancellation, real Expo prebuild and the genuine audit gates.
 

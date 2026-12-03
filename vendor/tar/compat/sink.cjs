@@ -110,7 +110,7 @@ function streamingSink(fn, opt, files) {
       if (!aborted) aborted = er || new Error('tar extraction sink destroyed');
       releaseWrite(aborted); // settle the in-flight write exactly once
       wake(); // let the generator observe `aborted` and throw, settling tar@8
-      cb(er);
+      op.then(() => cb(er), () => cb(er));
     },
   });
 
