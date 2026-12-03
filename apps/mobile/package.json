@@ -7,7 +7,7 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "test": "vitest run && node --test ../../vendor/image-size/metro-image-parser-regression.test.mjs && node --test ../../vendor/decode-uri-component/security-regression.test.mjs ../../vendor/decode-uri-component/ghsa-vcc3-absence.test.mjs",
+    "test": "vitest run && node --test ../../vendor/image-size/metro-image-parser-regression.test.mjs && node --test ../../vendor/decode-uri-component/security-regression.test.mjs ../../vendor/decode-uri-component/ghsa-vcc3-absence.test.mjs ../../vendor/tar/expo-extract-regression.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -37,6 +37,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.1.0",
+    "tar": "file:../../vendor/tar/tar-8.1.0-pnyx.2.tgz",
     "typescript": "~5.9.2",
     "vitest": "^4.1.8"
   },
@@ -56,7 +57,7 @@
       "@xmldom/xmldom": "0.8.15"
     },
     "undici": "6.29.1",
-    "tar": "7.5.21",
+    "tar": "$tar",
     "minimatch@10.2.5": {
       "brace-expansion": "5.0.12"
     },
