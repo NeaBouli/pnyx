@@ -323,8 +323,8 @@ export default function BillsClient({ initial }: { initial: InitialBills | null 
               key={bill.id}
               className="relative block bg-white rounded-2xl p-6 border border-gray-200 hover:border-blue-400 hover:shadow-md transition-all group"
             >
-              <div className="flex justify-between items-start gap-4 mb-3">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-col sm:flex-row sm:justify-between items-start gap-4 mb-3">
+                <div className="flex flex-wrap max-w-full items-center gap-2">
                   <StatusBadge status={bill.status} locale={locale} />
                   {bill.source === "DIAVGEIA" && (
                     <span className="px-2 py-0.5 bg-sky-100 text-sky-700 text-xs font-bold rounded-md">
@@ -332,7 +332,7 @@ export default function BillsClient({ initial }: { initial: InitialBills | null 
                     </span>
                   )}
                 </div>
-                <span className="text-xs text-gray-400 font-mono">{bill.id}</span>
+                <span className="text-xs text-gray-400 font-mono min-w-0 max-w-full break-all text-right self-end sm:self-auto">{bill.id}</span>
               </div>
 
               <h2 className="font-semibold text-lg text-gray-900 mb-2 group-hover:text-blue-700 transition-colors leading-snug">

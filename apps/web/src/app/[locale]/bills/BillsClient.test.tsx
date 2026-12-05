@@ -142,6 +142,19 @@ describe("BillsClient first-page SSR seed", () => {
     }
   });
 
+  it.each(["ANNOUNCED", "ACTIVE", "WINDOW_24H", "PARLIAMENT_VOTED", "OPEN_END"].flatMap(
+    status => ["DIAVGEIA", "PARLIAMENT"].map(source => ({ status, source })),
+  ))("keeps full long ID with Greek $status / $source badges", async ({ status, source }) => {
+    context.locale = "el";
+    const longId = `${source === "DIAVGEIA" ? "DIAV" : "GR"}-${"a".repeat(40)}`;
+    await serverThenHydrate({ status: "", bills: [{ ...bill(longId, status), source }] });
+    const idSpan = container.querySelector("article span.font-mono")!;
+    expect(idSpan.textContent).toBe(longId);
+    expect(idSpan.classList.contains("break-all")).toBe(true);
+    expect(idSpan.classList.contains("min-w-0")).toBe(true);
+    expect(idSpan.classList.contains("max-w-full")).toBe(true);
+  });
+
   it("uses a seed only for the matching URL status", async () => {
     context.params = new URLSearchParams({ status: "OPEN_END" });
     await serverThenHydrate({ status: "OPEN_END", bills: [bill("A", "OPEN_END")] });

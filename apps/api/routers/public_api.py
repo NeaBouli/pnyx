@@ -36,6 +36,7 @@ from services.bill_visibility import (
     public_bill_with_demo_filter,
     results_hidden,
 )
+from services.bill_sort_date import diavgeia_safe_sort_date
 from services.zk_vote_aggregation import VoteTotals, aggregate_bill_vote_totals, count_public_votes
 from services.small_cell import suppress_public_cells
 from models import (
@@ -338,13 +339,15 @@ async def public_bills(
             effective_date <= datetime.combine(date_to, datetime_time.max)
         )
 
+    sort_date = diavgeia_safe_sort_date(effective_date, now=datetime.utcnow())
+
     sort_value = sort.upper()
     if sort_value == "DATE_DESC":
-        order_by = (effective_date.desc().nullslast(), ParliamentBill.created_at.desc())
+        order_by = (sort_date.desc().nullslast(), ParliamentBill.created_at.desc())
     elif sort_value == "DATE_ASC":
-        order_by = (effective_date.asc().nullslast(), ParliamentBill.created_at.asc())
+        order_by = (sort_date.asc().nullslast(), ParliamentBill.created_at.asc())
     elif sort_value == "TITLE_ASC":
-        order_by = (ParliamentBill.title_el.asc(), effective_date.desc().nullslast())
+        order_by = (ParliamentBill.title_el.asc(), sort_date.desc().nullslast())
     elif sort_value == "ID_ASC":
         order_by = (ParliamentBill.id.asc(),)
     else:

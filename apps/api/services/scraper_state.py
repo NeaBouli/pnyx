@@ -15,7 +15,7 @@ CIRCUIT_BREAKER_COOLDOWN_H = 24
 # Latest-outcome visibility (independent of circuit error_count).
 OUTCOME_TTL_S = 14 * 24 * 3600
 OUTCOMES = {"clean", "degraded", "failed"}
-OUTCOME_REASONS = {"none", "scrape_errors", "conversion_failed", "exception"}
+OUTCOME_REASONS = {"none", "scrape_errors", "conversion_failed", "page_cap_reached", "exception"}
 
 
 async def _redis() -> aioredis.Redis:

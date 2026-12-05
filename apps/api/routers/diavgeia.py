@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -43,8 +43,19 @@ def verify_admin(key: bool = Depends(verify_admin_key)):
 class ScrapeRequest(BaseModel):
     decision_type_uids: Optional[list[str]] = None
     published_after: Optional[datetime] = None
-    max_pages: int = 10
+    max_pages: int = Field(10, ge=1)
     dry_run: bool = False
+
+    @field_validator("published_after")
+    @classmethod
+    def _reject_future_published_after(cls, value: Optional[datetime]) -> Optional[datetime]:
+        if value is None:
+            return None
+        aware = value if value.tzinfo is not None else value.replace(tzinfo=timezone.utc)
+        aware = aware.astimezone(timezone.utc)
+        if aware > datetime.now(timezone.utc):
+            raise ValueError(f"published_after={aware.isoformat()} is in the future")
+        return aware
 
 
 class DiavgeiaDecisionResponse(BaseModel):

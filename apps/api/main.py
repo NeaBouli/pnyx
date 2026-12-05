@@ -837,6 +837,7 @@ async def scheduled_diavgeia_scrape():
     from database import AsyncSessionLocal
 
     scrape_error_count = 0
+    scrape_capped_types = []
     conversion_failed = False
     name = "diavgeia_municipal"
     try:
@@ -857,6 +858,12 @@ async def scheduled_diavgeia_scrape():
             if result.errors:
                 scrape_error_count = len(result.errors)
                 logger.warning("[MOD-21] Scrape errors: %s", result.errors[:3])
+            if result.capped_types:
+                # The page budget was fully spent for these types — this run
+                # is not provably complete; surface it rather than claiming
+                # a clean success for a possibly-partial fetch.
+                scrape_capped_types = result.capped_types
+                logger.warning("[MOD-21] Hit max_pages for types: %s", result.capped_types)
 
         # NEA-199: Convert new decisions to votable bills
         try:
@@ -883,6 +890,8 @@ async def scheduled_diavgeia_scrape():
             await record_success(name, "degraded", "scrape_errors", scrape_error_count)
         elif conversion_failed:
             await record_success(name, "degraded", "conversion_failed", 1)
+        elif scrape_capped_types:
+            await record_success(name, "degraded", "page_cap_reached", len(scrape_capped_types))
         else:
             await record_success(name)
     except Exception as e:

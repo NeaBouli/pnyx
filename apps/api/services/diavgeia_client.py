@@ -22,6 +22,7 @@ USER_AGENT = "ekklesia.gr/1.0 (+https://ekklesia.gr)"
 DEFAULT_TIMEOUT = 30.0
 MAX_RETRIES = 3
 RETRY_BASE_DELAY = 2.0
+DEFAULT_SEARCH_SIZE = 100
 
 
 def parse_timestamp(raw: str | int | None) -> datetime | None:
@@ -136,7 +137,7 @@ class DiavgeiaClient:
         decision_type_uid: str | None = None,
         published_after: datetime | None = None,
         page: int = 0,
-        size: int = 100,
+        size: int = DEFAULT_SEARCH_SIZE,
         sort: str = "recent",
     ) -> dict:
         """Search decisions with filters."""

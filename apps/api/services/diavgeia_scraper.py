@@ -7,18 +7,26 @@ import logging
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import select, text
+from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from services.representation_cache import commit_and_invalidate_representation
 from models import DiavgeiaDecision, DimosDiavgeiaOrg, ParliamentBill, BillStatus, GovernanceLevel
-from services.diavgeia_client import DiavgeiaClient, parse_timestamp
+from services.diavgeia_client import DEFAULT_SEARCH_SIZE, DiavgeiaClient, parse_timestamp
 from services.diavgeia_org_lookup import (
     ImportOrgLabels, clean_org_label as _clean_org_label, org_pill, resolve_org_label,
 )
 
 logger = logging.getLogger(__name__)
+
+# Bounded retry window for the per-type incremental cursor: it lets a
+# late/backdated publish_timestamp close to "now" be re-fetched idempotently
+# (upsert dedups by ADA). It is intentionally small — it cannot recover a gap
+# that is already older than this window; that needs a separate, explicitly
+# approved backlog recovery.
+CURSOR_OVERLAP = timedelta(hours=72)
+CURSOR_INITIAL_LOOKBACK = timedelta(days=7)
 
 
 @dataclass
@@ -29,6 +37,11 @@ class ScrapeResult:
     skipped: int = 0
     failed: int = 0
     errors: list[str] = field(default_factory=list)
+    # Types whose page budget (max_pages) was fully consumed without ever
+    # seeing an empty page. Bounded pagination cannot tell these apart from
+    # "happened to end exactly on the last page" — so this is a conservative
+    # signal, not proof of a gap. It must never be read as "clean/complete".
+    capped_types: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return {
@@ -38,6 +51,7 @@ class ScrapeResult:
             "skipped": self.skipped,
             "failed": self.failed,
             "errors": self.errors,
+            "capped_types": self.capped_types,
         }
 
 
@@ -82,6 +96,50 @@ async def _resolve_org(
     return None, None, "OTHER"
 
 
+def _as_aware_utc(value: datetime | None) -> datetime | None:
+    if value is None:
+        return None
+    if value.tzinfo is None:
+        return value.replace(tzinfo=timezone.utc)
+    return value.astimezone(timezone.utc)
+
+
+async def _resolve_type_cursor(
+    session: AsyncSession,
+    type_uid: str,
+    overlap: timedelta,
+) -> datetime:
+    """Per-type incremental cursor, immune to an implausible future issueDate.
+
+    A single global MAX(publish_timestamp) across all decision types lets
+    one poisoned type (an implausible future issueDate) silently stall every
+    other type's cursor too — each type gets its own bound here. The MAX
+    query itself excludes rows beyond "now": a future-dated row is simply
+    not a candidate checkpoint, so it can never become the cursor, and a
+    genuine past checkpoint next to it is never discarded in favour of
+    "now". The overlap window then re-checks that genuine checkpoint's
+    recent past idempotently, for late/backdated publications.
+    """
+    if overlap < timedelta(0):
+        raise ValueError("cursor_overlap must not be negative")
+
+    now = datetime.now(timezone.utc)
+    result = await session.execute(
+        select(func.max(DiavgeiaDecision.publish_timestamp)).where(
+            DiavgeiaDecision.decision_type_uid == type_uid,
+            DiavgeiaDecision.publish_timestamp <= now,
+        )
+    )
+    latest = _as_aware_utc(result.scalar_one_or_none())
+    if latest is None:
+        # No past/present row for this type yet — either genuinely empty, or
+        # every stored row for it is an implausible future issueDate
+        # (poisoned/future-only). Either way, "now" is not a safe checkpoint
+        # here; fall back to the same bounded initial lookback as a cold start.
+        return now - CURSOR_INITIAL_LOOKBACK
+    return latest - overlap
+
+
 def _upsert_update_values(stmt) -> dict:
     """Keep mutable organization scope fields synchronized on re-import."""
     return {
@@ -103,37 +161,52 @@ async def scrape_decisions(
     published_after: datetime | None = None,
     max_pages: int = 10,
     dry_run: bool = False,
+    cursor_overlap: timedelta = CURSOR_OVERLAP,
 ) -> ScrapeResult:
     """
     Fetch decisions from Diavgeia, upsert into diavgeia_decisions table.
     Links to dimos/periferia via dimos_diavgeia_orgs mapping.
+
+    When `published_after` is not given explicitly, the cursor is resolved
+    independently per decision_type_uid (see `_resolve_type_cursor`) rather
+    than once globally, so a poisoned/future row in one type cannot stall
+    the others.
     """
     if decision_type_uids is None:
         decision_type_uids = ["Α.1.1", "Α.2", "2.4.1", "2.4.2"]  # Νόμοι, Κανονιστικές, Οικονομικές
+    if max_pages < 1:
+        raise ValueError("max_pages must be positive")
+    if cursor_overlap < timedelta(0):
+        raise ValueError("cursor_overlap must not be negative")
+    if published_after is not None:
+        bound = _as_aware_utc(published_after)
+        if bound > datetime.now(timezone.utc):
+            # An explicit but accidentally-future cursor would silently
+            # request zero rows from Diavgeia (from_issue_date in the
+            # future) and look like a clean, empty, successful run instead
+            # of the caller's mistake.
+            raise ValueError(
+                f"published_after={published_after.isoformat()} is in the future"
+            )
+        published_after = bound
 
     result = ScrapeResult()
     labels = ImportOrgLabels(resolve_org_label)
 
     try:
-        # Determine published_after cursor
-        if published_after is None:
-            row = await session.execute(
-                text("SELECT MAX(publish_timestamp) FROM diavgeia_decisions")
-            )
-            latest = row.scalar_one_or_none()
-            if latest:
-                published_after = latest
-            else:
-                published_after = datetime.now(timezone.utc) - timedelta(days=7)
-
         async with DiavgeiaClient() as client:
             for type_uid in decision_type_uids:
+                type_cursor = (
+                    published_after if published_after is not None
+                    else await _resolve_type_cursor(session, type_uid, cursor_overlap)
+                )
                 logger.info("Scraping decision_type_uid=%s from %s (max %d pages)",
-                            type_uid, published_after.isoformat(), max_pages)
+                            type_uid, type_cursor.isoformat(), max_pages)
 
+                fetched_before = result.fetched
                 async for raw_decision in client.iter_decisions(
                     decision_type_uid=type_uid,
-                    published_after=published_after,
+                    published_after=type_cursor,
                     max_pages=max_pages,
                 ):
                     result.fetched += 1
@@ -208,6 +281,18 @@ async def scrape_decisions(
                         result.failed += 1
                         result.errors.append(f"Upsert failed: {type(e).__name__}")
                         logger.error("Diavgeia upsert error=%s", type(e).__name__)
+
+                fetched_for_type = result.fetched - fetched_before
+                if fetched_for_type >= max_pages * DEFAULT_SEARCH_SIZE:
+                    # The page budget was fully spent without ever seeing an
+                    # empty page — more decisions may exist beyond max_pages.
+                    # This run is not provably complete for this type.
+                    result.capped_types.append(type_uid)
+                    logger.warning(
+                        "[DIAVGEIA] decision_type_uid=%s hit max_pages=%d "
+                        "(fetched=%d) — completeness for this run is unknown",
+                        type_uid, max_pages, fetched_for_type,
+                    )
 
         if not dry_run:
             await session.commit()

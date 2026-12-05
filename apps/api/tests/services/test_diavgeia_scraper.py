@@ -5,10 +5,12 @@ Uses respx for HTTP mocking. DB calls are mocked/xfailed (no local PG).
 import json
 import os
 import sys
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 
 import pytest
 from httpx import AsyncClient, ASGITransport
+from pydantic import ValidationError
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 
@@ -59,6 +61,83 @@ async def test_scrape_with_valid_key():
     data = r.json()
     assert "fetched" in data
     assert "inserted" in data
+
+
+# ── Router: ScrapeRequest validation ────────────────────────────────────────
+
+@pytest.fixture
+def scrape_validation_dependencies(monkeypatch):
+    # Request-validation tests are independent of deployment keys or a real
+    # database. Existing auth cases above retain the actual auth path.
+    from database import get_db
+    from routers.diavgeia import verify_admin
+
+    monkeypatch.setitem(app.dependency_overrides, verify_admin, lambda: True)
+    monkeypatch.setitem(app.dependency_overrides, get_db, lambda: object())
+
+
+def test_scrape_request_rejects_non_positive_max_pages():
+    """max_pages < 1 must fail Pydantic validation, never reach the importer."""
+    from routers.diavgeia import ScrapeRequest
+
+    with pytest.raises(ValidationError):
+        ScrapeRequest(max_pages=0)
+
+
+def test_scrape_request_rejects_future_published_after():
+    """A future published_after must fail Pydantic validation, never reach the importer."""
+    from routers.diavgeia import ScrapeRequest
+
+    future = datetime.now(timezone.utc) + timedelta(days=1)
+    with pytest.raises(ValidationError):
+        ScrapeRequest(published_after=future)
+
+
+def test_scrape_request_accepts_valid_past_cursor():
+    """A valid past published_after and positive max_pages must parse cleanly."""
+    from routers.diavgeia import ScrapeRequest
+
+    past = datetime.now(timezone.utc) - timedelta(days=1)
+    req = ScrapeRequest(published_after=past, max_pages=5)
+    assert req.max_pages == 5
+    assert req.published_after == past
+
+
+@pytest.mark.asyncio
+async def test_scrape_route_rejects_future_published_after_without_invoking_importer(monkeypatch, scrape_validation_dependencies):
+    """POST /api/v1/admin/diavgeia/scrape with a future published_after -> 422, importer untouched."""
+
+    async def _unexpected_scrape(**kwargs):
+        raise AssertionError("importer must not run for invalid input")
+
+    monkeypatch.setattr("services.diavgeia_scraper.scrape_decisions", _unexpected_scrape)
+
+    future = (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
+        r = await c.post(
+            "/api/v1/admin/diavgeia/scrape",
+            json={"published_after": future},
+            headers={"Authorization": "Bearer dev-admin-key"},
+        )
+    assert r.status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_scrape_route_rejects_non_positive_max_pages_without_invoking_importer(monkeypatch, scrape_validation_dependencies):
+    """POST /api/v1/admin/diavgeia/scrape with max_pages < 1 -> 422, importer untouched."""
+
+    async def _unexpected_scrape(**kwargs):
+        raise AssertionError("importer must not run for invalid input")
+
+    monkeypatch.setattr("services.diavgeia_scraper.scrape_decisions", _unexpected_scrape)
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
+        r = await c.post(
+            "/api/v1/admin/diavgeia/scrape",
+            json={"max_pages": 0},
+            headers={"Authorization": "Bearer dev-admin-key"},
+        )
+    assert r.status_code == 422
 
 
 # ── Router: Municipal Decisions ─────────────────────────────────────────────
@@ -123,8 +202,9 @@ def test_scrape_result_schema():
     from services.diavgeia_scraper import ScrapeResult
     sr = ScrapeResult(fetched=10, inserted=8, updated=1, skipped=1, errors=["test"])
     d = sr.to_dict()
-    assert set(d.keys()) == {"fetched", "inserted", "updated", "skipped", "failed", "errors"}
+    assert set(d.keys()) == {"fetched", "inserted", "updated", "skipped", "failed", "errors", "capped_types"}
     assert d["failed"] == 0
+    assert d["capped_types"] == []
     assert d["fetched"] == 10
     assert d["errors"] == ["test"]
 
