@@ -28,6 +28,7 @@ from services.citizen_action_integrity import (
 )
 from services.source_links import official_source_url
 from services.source_freshness import get_source_freshness, bill_freshness
+from services.bill_sort_date import diavgeia_safe_sort_date
 from services.representation_cache import commit_and_invalidate_representation
 from services.geographic_scope import validate_public_region_filters
 from models import (
@@ -234,14 +235,17 @@ async def get_bills(
     """Gibt Gesetzentwürfe zurück, optional gefiltert nach Status/Kategorie/Governance/Source/Region."""
     from sqlalchemy import or_
 
+    effective_date = func.coalesce(
+        ParliamentBill.parliament_vote_date,
+        ParliamentBill.submitted_date,
+        ParliamentBill.created_at,
+    )
+    sort_date = diavgeia_safe_sort_date(effective_date, now=datetime.now(timezone.utc).replace(tzinfo=None))
+
     query = select(ParliamentBill).where(
         public_bill_with_demo_filter(),
     ).order_by(
-        func.coalesce(
-            ParliamentBill.parliament_vote_date,
-            ParliamentBill.submitted_date,
-            ParliamentBill.created_at,
-        ).desc().nullslast(),
+        sort_date.desc().nullslast(),
         ParliamentBill.created_at.desc(),
     ).limit(limit).offset(offset)
 

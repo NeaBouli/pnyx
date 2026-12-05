@@ -207,8 +207,8 @@ def _load_scheduler(monkeypatch, result=None, convert_exc=None, scrape_exc=None,
     return g["scheduled_diavgeia_scrape"]
 
 
-def _result(errors):
-    return types.SimpleNamespace(fetched=3, inserted=1, errors=errors)
+def _result(errors, capped_types=()):
+    return types.SimpleNamespace(fetched=3, inserted=1, errors=errors, capped_types=list(capped_types))
 
 
 def test_scheduler_check_violation_degraded_then_clean(monkeypatch):
@@ -505,3 +505,26 @@ def test_completeness_commit_failure_stays_failed(monkeypatch):
     assert store["scraper:completeness_check:error_count"] == "1"
     alerts = _cc_alerts(store)
     assert alerts == []
+
+
+def test_scheduler_page_cap_is_degraded_with_bounded_reason_then_cleans(monkeypatch):
+    store = {}
+    _patch(monkeypatch, store)
+    asyncio.run(_load_scheduler(monkeypatch, _result([], ["Α.2"]))())
+    assert store["scraper:diavgeia_municipal:last_outcome"] == "degraded"
+    assert store["scraper:diavgeia_municipal:last_outcome_reason"] == "page_cap_reached"
+    assert store["scraper:diavgeia_municipal:last_outcome_count"] == "1"
+    assert store["scraper:diavgeia_municipal:error_count"] == "0"
+    asyncio.run(_load_scheduler(monkeypatch, _result([]))())
+    assert store["scraper:diavgeia_municipal:last_outcome"] == "clean"
+    assert store["scraper:diavgeia_municipal:last_outcome_reason"] == "none"
+
+
+def test_scheduler_conversion_failure_takes_priority_over_page_cap(monkeypatch):
+    store = {}
+    _patch(monkeypatch, store)
+    asyncio.run(_load_scheduler(
+        monkeypatch, _result([], ["Α.2"]), convert_exc=RuntimeError("conversion failed"),
+    )())
+    assert store["scraper:diavgeia_municipal:last_outcome"] == "degraded"
+    assert store["scraper:diavgeia_municipal:last_outcome_reason"] == "conversion_failed"

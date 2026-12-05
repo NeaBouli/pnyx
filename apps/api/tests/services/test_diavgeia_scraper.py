@@ -123,8 +123,9 @@ def test_scrape_result_schema():
     from services.diavgeia_scraper import ScrapeResult
     sr = ScrapeResult(fetched=10, inserted=8, updated=1, skipped=1, errors=["test"])
     d = sr.to_dict()
-    assert set(d.keys()) == {"fetched", "inserted", "updated", "skipped", "failed", "errors"}
+    assert set(d.keys()) == {"fetched", "inserted", "updated", "skipped", "failed", "errors", "capped_types"}
     assert d["failed"] == 0
+    assert d["capped_types"] == []
     assert d["fetched"] == 10
     assert d["errors"] == ["test"]
 

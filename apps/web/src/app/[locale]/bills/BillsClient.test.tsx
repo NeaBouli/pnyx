@@ -142,6 +142,15 @@ describe("BillsClient first-page SSR seed", () => {
     }
   });
 
+  it("lets a long DIAV- id wrap instead of overflowing the card", async () => {
+    const longId = `DIAV-${"a".repeat(40)}`;
+    await serverThenHydrate({ status: "", bills: [{ ...bill(longId), source: "DIAVGEIA" }] });
+    const idSpan = container.querySelector("article span.font-mono")!;
+    expect(idSpan.textContent).toBe(longId);
+    expect(idSpan.classList.contains("break-all")).toBe(true);
+    expect(idSpan.classList.contains("min-w-0")).toBe(true);
+  });
+
   it("uses a seed only for the matching URL status", async () => {
     context.params = new URLSearchParams({ status: "OPEN_END" });
     await serverThenHydrate({ status: "OPEN_END", bills: [bill("A", "OPEN_END")] });
