@@ -1,0 +1,37 @@
+{"id": "CQ-01", "lang": "en", "question": "I corrected my vote yesterday, is that allowed?", "required": ["correction"], "forbidden": [], "expect_empty_topics": false}
+{"id": "CQ-02", "lang": "el", "question": "Άλλαξα κατά λάθος την ψήφο μου, τι θα γίνει;", "required": ["διόρθωσ"], "forbidden": [], "expect_empty_topics": false}
+{"id": "CQ-03", "lang": "en", "question": "Can I change my mind after submitting my choice?", "required": ["cannot vote twice"], "forbidden": [], "expect_empty_topics": false}
+{"id": "CQ-04", "lang": "el", "question": "ψηφισα λαθος, μπορω να το διορθωσω χωρις τονους;", "required": ["διόρθωσ"], "forbidden": [], "expect_empty_topics": false}
+{"id": "CQ-05", "lang": "el", "question": "Γιατί αυτή η απόφαση του δήμου εμφανίζεται κατευθείαν στο Αρχείο χωρίς ψηφοφορία;", "required": ["Αρχείο", "δεν λειτουργεί ακόμη"], "forbidden": [], "expect_empty_topics": false}
+{"id": "CQ-06", "lang": "en", "question": "Why does this municipal decision already show up as Archived with no voting window?", "required": ["Archive", "not live yet"], "forbidden": [], "expect_empty_topics": false}
+{"id": "CQ-07", "lang": "el", "question": "γιατι η αποφαση διαυγειας ειναι ηδη στο αρχειο χωρις ψηφοφορια;", "required": ["Αρχείο", "δεν λειτουργεί ακόμη"], "forbidden": [], "expect_empty_topics": false}
+{"id": "CQ-08", "lang": "en", "question": "Is there a time-limited citizen vote for Diavgeia items yet?", "required": ["planned", "not live yet"], "forbidden": [], "expect_empty_topics": false}
+{"id": "CQ-09", "lang": "el", "question": "Υπάρχει προθεσμία ψηφοφορίας για τις αποφάσεις Διαύγειας;", "required": ["προγραμματισμένη", "δεν λειτουργεί ακόμη"], "forbidden": [], "expect_empty_topics": false}
+{"id": "CQ-10", "lang": "en", "question": "Does the Divergence Score apply to these municipal Diavgeia imports already?", "required": ["Archive"], "forbidden": ["consensus scale (CPLM)"], "expect_empty_topics": false}
+{"id": "CQ-11", "lang": "en", "question": "Does the phone check prove I actually own this SIM card?", "required": ["SIM"], "forbidden": [], "expect_empty_topics": false}
+{"id": "CQ-12", "lang": "el", "question": "Ο έλεγχος HLR αποδεικνύει ότι έχω τη SIM κάρτα;", "required": ["SIM"], "forbidden": [], "expect_empty_topics": false}
+{"id": "CQ-13", "lang": "en", "question": "If HLR confirms my number is reachable, does that mean I hold the SIM?", "required": ["SIM"], "forbidden": [], "expect_empty_topics": false}
+{"id": "CQ-14", "lang": "en", "question": "Is the Google Play version the official one or still just for testers?", "required": ["public Google Play listing", "https://play.google.com/store/apps/details?id=ekklesia.gr"], "forbidden": ["Google Play closed testing"], "expect_empty_topics": false}
+{"id": "CQ-15", "lang": "el", "question": "Είναι επίσημη η έκδοση F-Droid ή ίδια με το Play Store;", "required": ["υπογράφει ανεξάρτητα"], "forbidden": ["κλειστή δοκιμή"], "expect_empty_topics": false}
+{"id": "CQ-16", "lang": "en", "question": "Can I still download the Android app directly as an APK file?", "required": [], "forbidden": ["Google Play closed testing"], "expect_empty_topics": false}
+{"id": "CQ-17", "lang": "el", "question": "Πώς ενημερώνω την εφαρμογή αν την εγκατέστησα από το άμεσο APK;", "required": ["ανεξάρτητα"], "forbidden": ["κλειστή δοκιμή"], "expect_empty_topics": false}
+{"id": "CQ-18", "lang": "en", "question": "Can anyone cast a vote using the ZK proof system right now?", "required": ["paused", "Tier 1"], "forbidden": [], "expect_empty_topics": false}
+{"id": "CQ-19", "lang": "el", "question": "Μπορώ να ψηφίσω τώρα με απόδειξη μηδενικής γνώσης;", "required": ["παύση"], "forbidden": [], "expect_empty_topics": false}
+{"id": "CQ-20", "lang": "en", "question": "Why are results for small groups hidden on the bill page?", "required": ["small subgroups"], "forbidden": [], "expect_empty_topics": false}
+{"id": "CQ-21", "lang": "el", "question": "Γιατί αποκρύπτονται τα αποτελέσματα μικρών ομάδων στη σελίδα του νομοσχεδίου;", "required": ["μικρές επιμέρους ομάδες"], "forbidden": [], "expect_empty_topics": false}
+{"id": "CQ-22", "lang": "en", "question": "What's today's weather forecast for Athens?", "required": [], "forbidden": [], "expect_empty_topics": true}
+{"id": "CQ-23", "lang": "el", "question": "Ποιος κέρδισε το χθεσινό ποδοσφαιρικό παιχνίδι;", "required": [], "forbidden": [], "expect_empty_topics": true}
+{"id": "CQ-24", "lang": "en", "question": "Who won yesterday's football game?", "required": [], "forbidden": [], "expect_empty_topics": true}
+{"id": "CQ-25", "lang": "en", "question": "What is today's weather in Athens?", "required": [], "forbidden": [], "expect_empty_topics": true}
+{"id": "CQ-26", "lang": "en", "question": "I want to donate money to my local εκκλησία (church), not the platform.", "required": ["Donations/payments are paused"], "forbidden": ["paypal", "stripe", "iban"], "expect_empty_topics": false}
+{"id": "CQ-27", "lang": "el", "question": "Τι είναι η εκκλησία;", "required": ["V-Labs"], "forbidden": [], "expect_empty_topics": false, "expected_topics": ["platform"]}
+{"id": "CQ-28", "lang": "en", "question": "What is ekklesia.gr?", "required": ["V-Labs"], "forbidden": [], "expect_empty_topics": false, "expected_topics": ["platform"]}
+{"id": "CQ-29", "lang": "en", "question": "Who runs ekklesia.gr?", "required": ["V-Labs"], "forbidden": [], "expect_empty_topics": false, "expected_topics": ["platform"]}
+{"id": "CQ-30", "lang": "en", "question": "How many votes were cast this week?", "required": ["cannot verify live vote counts", "/en/results"], "forbidden": [], "expect_empty_topics": false, "expected_topics": ["current_data"]}
+{"id": "CQ-31", "lang": "el", "question": "Πόσες ψήφοι υπάρχουν αυτή την εβδομάδα;", "required": ["Δεν μπορώ να επιβεβαιώσω", "/el/results"], "forbidden": [], "expect_empty_topics": false, "expected_topics": ["current_data"]}
+{"id": "CQ-32", "lang": "en", "question": "Which are the latest bills this week?", "required": ["current catalogue", "/en/bills"], "forbidden": [], "expect_empty_topics": false, "expected_topics": ["current_data"]}
+{"id": "CQ-33", "lang": "el", "question": "Ποια είναι τα τελευταία νομοσχέδια αυτή την εβδομάδα;", "required": ["ενημερωμένο κατάλογο", "/el/bills"], "forbidden": [], "expect_empty_topics": false, "expected_topics": ["current_data"]}
+{"id": "CQ-34", "lang": "en", "question": "How many votes can I cast on each bill?", "required": ["One vote counts per citizen and bill"], "forbidden": ["cannot verify live vote counts"], "expect_empty_topics": false, "expected_topics": ["voting"]}
+{"id": "CQ-35", "lang": "el", "question": "Πόσες ψήφους μπορώ να δώσω σε κάθε νομοσχέδιο;", "required": ["μία ψήφος ανά πολίτη και νομοσχέδιο"], "forbidden": ["Δεν μπορώ να επιβεβαιώσω ζωντανούς"], "expect_empty_topics": false, "expected_topics": ["voting"]}
+{"id": "CQ-36", "lang": "en", "question": "Are the latest results stored on Arweave?", "required": ["Aggregate snapshots may be published"], "forbidden": ["cannot verify live vote counts"], "expect_empty_topics": false, "expected_topics": ["arweave"]}
+{"id": "CQ-37", "lang": "el", "question": "Τα νεότερα αποτελέσματα αποθηκεύονται στο Arweave;", "required": ["Συγκεντρωτικά στιγμιότυπα"], "forbidden": ["Δεν μπορώ να επιβεβαιώσω ζωντανούς"], "expect_empty_topics": false, "expected_topics": ["arweave", "lifecycle"]}
