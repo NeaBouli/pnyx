@@ -237,6 +237,11 @@ _FAQ_FALLBACK = {
     ),
 }
 
+_VOTE_ALLOWANCE_QUESTION = re.compile(
+    r"\bhow many votes\s+(?:can|may|should|are allowed|does each)\b|"
+    r"\bποσεσ\s+ψηφ\w*\s+(?:μπορ\w*|δικαι\w*|επιτρεπ\w*)\b"
+)
+
 
 def _select_fact_blocks(question: str) -> list[str]:
     """Rank by keyword hits as in the evaluation; return at most two tied best.
@@ -253,12 +258,18 @@ def _select_fact_blocks(question: str) -> list[str]:
     canonical_topic = _eka63_topic(question)
     # Privacy/results canonicals have already run in ask_agent. Fixed answers
     # cannot verify live catalogue facts or vote counts.
-    if any(pattern.search(folded) for pattern in _FACT_KEYWORDS["current_data"]):
+    live_data_intent = (
+        any(pattern.search(folded) for pattern in _FACT_KEYWORDS["current_data"])
+        and not _VOTE_ALLOWANCE_QUESTION.search(folded)
+        and not any(pattern.search(folded) for pattern in _FACT_KEYWORDS["arweave"])
+    )
+    if live_data_intent:
         return ["current_data"]
     scored = sorted(
         ((sum(bool(pattern.search(folded)) for pattern in patterns), topic)
          for topic, patterns in _FACT_KEYWORDS.items()
-         if topic != "anonymity" or canonical_topic == "anonymity"),
+         if topic != "current_data"
+         and (topic != "anonymity" or canonical_topic == "anonymity")),
         key=lambda item: (-item[0], item[1]),
     )
     best = scored[0][0]

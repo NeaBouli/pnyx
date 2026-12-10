@@ -20,6 +20,10 @@ correction to the existing deterministic FAQ assistant, not a model change.
   fixed answers cannot verify live data and link to the current lists.
   No invented totals or bill summaries are generated.
 
+The live-data branch excludes vote-allowance and Arweave-publication questions.
+Four additional EL/EN regressions reproduced that review finding before the
+correction; existing FAQ topic ranking is preserved for those questions.
+
 The municipal/download canonical branches reuse the reviewed bilingual fact
 blocks to avoid maintaining a second conflicting copy.
 
@@ -27,9 +31,9 @@ blocks to avoid maintaining a second conflicting copy.
 
 Baseline: `163ac74025af1dc9aaf863e7874de6ddff2f87bd`.
 
-The new synthetic EL/EN corpus contains 33 questions with required/forbidden
+The new synthetic EL/EN corpus contains 37 questions with required/forbidden
 claims and topic/fallback checks. Evaluating the same corpus against the
-baseline and candidate gives **14/33 before, 33/33 after**. This measures the
+baseline and candidate gives **18/37 before, 37/37 after**. This measures the
 specified cases, not general conversational accuracy. No real user queries
 or personal data are included.
 
@@ -37,7 +41,7 @@ or personal data are included.
 database, Redis, HTTP, translation and model calls. The existing evaluation
 fixture and privacy/budget suites are unchanged. Focused suites:
 **1,026 passed, 1 skipped**; expanded agent regression:
-**1,419 passed, 1 skipped**. The private evidence includes both baseline and
+**1,423 passed, 1 skipped**. The private evidence includes both baseline and
 candidate responses. No paid project-model requests were used.
 
 ## Remaining boundaries
