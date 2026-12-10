@@ -1,8 +1,6 @@
 {
  "platform": {
   "kw": [
-   "τι είναι",
-   "ποιος",
    "διαχειρ*",
    "φορέα*",
    "κρατικ*",
@@ -15,8 +13,6 @@
    "κόστ*",
    "open source",
    "κώδικ*",
-   "what is",
-   "who",
    "operat*",
    "government",
    "official",
@@ -25,7 +21,14 @@
    "free",
    "cost",
    "source code",
-   "licen*"
+   "licen*",
+   "what is ekklesia",
+   "who runs ekklesia",
+   "what is ekklesia.gr",
+   "who runs ekklesia.gr",
+   "τι είναι η εκκλησία",
+   "τι είναι το ekklesia",
+   "τι είναι η ekklesia"
   ],
   "el": "Η ekklesia.gr επιτρέπει σε πολίτες να ψηφίζουν ενημερωτικά για πραγματικά νομοσχέδια της Βουλής. Οι ψηφοφορίες δεν έχουν νομική δεσμευτικότητα. Είναι ανεξάρτητη πρωτοβουλία πολιτών χωρίς κρατική αναγνώριση ή έγκριση· δεν είναι υπηρεσία του gov.gr. Φορέας λειτουργίας: V-Labs IT Solutions & Development (Vendetta Labs), με συνεισφορές της κοινότητας (https://ekklesia.gr/legal.html). Η χρήση είναι δωρεάν και ο κώδικας είναι ανοιχτός με άδεια MIT (https://github.com/NeaBouli/pnyx).",
   "en": "ekklesia.gr lets citizens cast informational votes on real Hellenic Parliament bills. The votes are not legally binding. It is an independent civic initiative without state recognition or approval; it is not a gov.gr service. Operator: V-Labs IT Solutions & Development (Vendetta Labs), with community contributions (https://ekklesia.gr/legal.html). Use is free and the source code is open under the MIT licence (https://github.com/NeaBouli/pnyx)."
@@ -49,8 +52,8 @@
    "store*",
    "data"
   ],
-  "el": "Η επαλήθευση γίνεται με έλεγχο HLR του ελληνικού αριθμού κινητού, χωρίς SMS. Ο αριθμός στέλνεται στον server της ekklesia, που ρωτά πάροχο HLR (hlrlookup.com, εφεδρικά hlr-lookups.com). Ο αριθμός τηλεφώνου δεν αποθηκεύεται στη βάση· αποθηκεύονται ένα nullifier hash (hash με μυστικό server salt) και το δημόσιο κλειδί σας. Αν επιλέξετε γεωγραφικό προφίλ, αποθηκεύονται επίσης η Περιφέρεια (periferia_id), ο Δήμος (dimos_id) και αν η επιλογή έχει κλειδωθεί (region_locked), συνδεδεμένα με την ταυτότητά σας. Ο έλεγχος HLR δεν αποδεικνύει ταυτότητα, κατοικία ή εκλογικό δικαίωμα. Νέα επαλήθευση με τον ίδιο αριθμό αντικαθιστά το κλειδί σας. Λεπτομέρειες: https://ekklesia.gr/wiki/privacy.html",
-  "en": "Verification uses an HLR check of your Greek mobile number, without SMS. The number is sent to the ekklesia server, which queries an HLR provider (hlrlookup.com, fallback hlr-lookups.com). The phone number is not stored in the database; a nullifier hash (a hash with a secret server salt) and your public key are stored. If you choose a geographic profile, your region (periferia_id), municipality (dimos_id) and whether that choice is locked (region_locked) are also stored and linked to your identity. The HLR check does not prove identity, residence or voting eligibility. Verifying again with the same number replaces your key. Details: https://ekklesia.gr/wiki/privacy.html"
+  "el": "Η επαλήθευση γίνεται με έλεγχο HLR του ελληνικού αριθμού κινητού, χωρίς SMS. Ο αριθμός στέλνεται στον server της ekklesia, που ρωτά πάροχο HLR (hlrlookup.com, εφεδρικά hlr-lookups.com). Ο αριθμός τηλεφώνου δεν αποθηκεύεται στη βάση· αποθηκεύονται ένα nullifier hash (hash με μυστικό server salt) και το δημόσιο κλειδί σας. Αν επιλέξετε γεωγραφικό προφίλ, αποθηκεύονται επίσης η Περιφέρεια (periferia_id), ο Δήμος (dimos_id) και αν η επιλογή έχει κλειδωθεί (region_locked), συνδεδεμένα με την ταυτότητά σας. Ο έλεγχος HLR δεν αποδεικνύει κατοχή SIM, ταυτότητα, κατοικία ή εκλογικό δικαίωμα. Νέα επαλήθευση με τον ίδιο αριθμό αντικαθιστά το κλειδί σας. Λεπτομέρειες: https://ekklesia.gr/wiki/privacy.html",
+  "en": "Verification uses an HLR check of your Greek mobile number, without SMS. The number is sent to the ekklesia server, which queries an HLR provider (hlrlookup.com, fallback hlr-lookups.com). The phone number is not stored in the database; a nullifier hash (a hash with a secret server salt) and your public key are stored. If you choose a geographic profile, your region (periferia_id), municipality (dimos_id) and whether that choice is locked (region_locked) are also stored and linked to your identity. The HLR check does not prove SIM possession, identity, residence or voting eligibility. Verifying again with the same number replaces your key. Details: https://ekklesia.gr/wiki/privacy.html"
  },
  "voting": {
   "kw": [
@@ -170,8 +173,8 @@
    "diavgeia",
    "local"
   ],
-  "el": "Μέσω Διαύγειας η πλατφόρμα δείχνει δημοτικές και περιφερειακές αποφάσεις και, όπου η λειτουργία είναι ενεργή, μη δεσμευτικές τοπικές ψηφοφορίες για πολίτες του αντίστοιχου Δήμου/Περιφέρειας.",
-  "en": "Through Diavgeia the platform shows municipal and regional decisions and, where the feature is active, non-binding local votes for citizens of the matching municipality/region."
+  "el": "Μέσω Διαύγειας η πλατφόρμα δείχνει δημοτικές και περιφερειακές αποφάσεις και, όπου η λειτουργία είναι ενεργή, μη δεσμευτικές τοπικές ψηφοφορίες για πολίτες του αντίστοιχου Δήμου/Περιφέρειας. Οι νέες εισαγωγές από τη Διαύγεια εμφανίζονται απευθείας στην καρτέλα «Αρχείο». Η χρονικά περιορισμένη ψηφοφορία πολιτών για αυτές τις εισαγωγές είναι προγραμματισμένη και δεν λειτουργεί ακόμη. Η κλίμακα συναίνεσης από −5 έως +5 είναι ξεχωριστός τρόπος αξιολόγησης αυτών των αποφάσεων.",
+  "en": "Through Diavgeia the platform shows municipal and regional decisions and, where the feature is active, non-binding local votes for citizens of the matching municipality/region. New Diavgeia imports appear directly in the \"Archive\" tab. Time-limited citizen voting for these imports is planned and is not live yet. The consensus scale from −5 to +5 is a separate way to evaluate these decisions."
  },
  "analytics": {
   "kw": [
@@ -202,8 +205,8 @@
    "download*",
    "install*"
   ],
-  "el": "Android: άμεσο APK (https://ekklesia.gr/download/ekklesia-latest.apk), F-Droid (https://f-droid.org/packages/ekklesia.gr/) ή Google Play κλειστή δοκιμή. Εφαρμογή iOS δεν υπάρχει ακόμη. Ενημερώνετε από το ίδιο κανάλι· αλλαγή καναλιού απαιτεί απεγκατάσταση και νέα επαλήθευση. Χρησιμοποιείτε μόνο συνδέσμους από το ekklesia.gr.",
-  "en": "Android: direct APK (https://ekklesia.gr/download/ekklesia-latest.apk), F-Droid (https://f-droid.org/packages/ekklesia.gr/) or Google Play closed testing. There is no iOS app yet. Update through the same channel; switching channels requires uninstalling and verifying again. Use only links from ekklesia.gr."
+  "el": "Android: άμεσο APK (https://ekklesia.gr/download/ekklesia-latest.apk), δημόσια σελίδα Google Play (https://play.google.com/store/apps/details?id=ekklesia.gr) και F-Droid (https://f-droid.org/packages/ekklesia.gr/). Το F-Droid δημιουργεί και υπογράφει ανεξάρτητα τη δική του έκδοση· η διαθεσιμότητα μιας νέας έκδοσης μπορεί να διαφέρει ανά κανάλι. Εφαρμογή iOS δεν υπάρχει ακόμη. Ενημερώνετε από το ίδιο κανάλι. Διαφορετικές υπογραφές μπορεί να εμποδίζουν την απλή αλλαγή καναλιού· ελέγξτε πρώτα τις επιλογές ταυτότητας και ανάκτησης πριν από απεγκατάσταση. Χρησιμοποιείτε μόνο συνδέσμους από το ekklesia.gr.",
+  "en": "Android: direct APK (https://ekklesia.gr/download/ekklesia-latest.apk), public Google Play listing (https://play.google.com/store/apps/details?id=ekklesia.gr), and F-Droid (https://f-droid.org/packages/ekklesia.gr/). F-Droid builds and signs its own release independently; availability of a new version can differ by channel. There is no iOS app yet. Update through the same channel. Different signing certificates can prevent a simple channel switch; check identity and recovery options before uninstalling. Use only links from ekklesia.gr."
  },
  "contact": {
   "kw": [
@@ -266,5 +269,22 @@
   ],
   "el": "Η βάση δεδομένων της πλατφόρμας είναι το κύριο αρχείο. Συγκεντρωτικά στιγμιότυπα μπορεί να δημοσιευθούν στο Arweave για επιλέξιμα νομοσχέδια της Βουλής μετά την κοινοβουλευτική ψηφοφορία. Η δημοσίευση και η μόνιμη διαθεσιμότητα δεν είναι εγγυημένες. Η δημοσίευση ZK είναι σε παύση. Αποτελέσματα με λιγότερες από 10 ψήφους δεν εμφανίζονται δημόσια· αποκρύπτονται επίσης μικρές επιμέρους ομάδες. Η προσπάθεια γίνεται κατά το PARLIAMENT_VOTED, με επανέλεγχο σε PARLIAMENT_VOTED ή OPEN_END για εγγραφές χωρίς αναγνωριστικό δημοσίευσης. Αφορά δημόσια νομοσχέδια της Βουλής με διαθέσιμες κοινοβουλευτικές ψήφους, σύμφωνα με τους κανόνες ορατότητας και απόκρυψης μικρών ομάδων. Η δημόσια ορατότητα ελέγχεται και από αποθηκευμένη σήμανση ευαισθησίας, ανεξάρτητα από το παραγόμενο κείμενο. Αποτυχίες καταγράφονται και μπορεί να επανελεγχθούν. Χωρίς ρυθμισμένο πορτοφόλι παράγεται μόνο ένδειξη δοκιμής (DRY_RUN), όχι δημοσίευση στο δίκτυο. Το στιγμιότυπο περιλαμβάνει στοιχεία νομοσχεδίου, ιστορικό καταστάσεων, κοινοβουλευτικές ψήφους και συγκεντρωτικά αποτελέσματα πολιτών· όχι ατομικές κανονικές ψήφους, δημόσια κλειδιά ή nullifiers ταυτότητας. Το πεδίο δείκτη απόκλισης μπορεί να είναι κενό. Η χωριστή διαδρομή ZK, που παραμένει σε παύση, προβλέπει δημοσίευση ατομικής επιλογής με δημόσια απόδειξη ZK, χωρίς ταυτότητα.",
   "en": "The platform database is the primary record. Aggregate snapshots may be published to Arweave for eligible Parliament bills after the parliamentary vote. Publication and permanent availability are not guaranteed. ZK publication is paused. Results with fewer than 10 votes are not shown publicly; small subgroups are also withheld. Publication is attempted at PARLIAMENT_VOTED, with catch-up in PARLIAMENT_VOTED or OPEN_END for records without a publication ID. Eligibility requires public Parliament bills with parliamentary party votes, subject to visibility and small-cell rules. Public visibility also checks a persisted sensitivity flag, independently of generated text. Failures are logged and may be retried. Without a configured wallet, only a test marker (DRY_RUN) is produced, not a network publication. A snapshot contains bill metadata, lifecycle history, parliamentary party votes and aggregate citizen results; it excludes individual ordinary votes, public keys and identity nullifiers. The divergence-score field may be empty. The separate ZK path, which remains paused, supports publication of an individual choice with a public ZK proof, without identity."
+ },
+ "current_data": {
+  "kw": [
+   "how many votes",
+   "latest bills",
+   "current bills",
+   "bills this week",
+   "latest results",
+   "πόσες ψήφ*",
+   "ποσα νομοσχεδ*",
+   "τελευταία νομοσχέδ*",
+   "τρέχοντα νομοσχέδ*",
+   "νομοσχέδια αυτή την εβδομάδα",
+   "νεότερα αποτελέσματα"
+  ],
+  "el": "Δεν μπορώ να επιβεβαιώσω ζωντανούς αριθμούς ψήφων ή το περιεχόμενο ενός συγκεκριμένου νομοσχεδίου από αυτές τις σταθερές απαντήσεις. Δείτε τον ενημερωμένο κατάλογο: https://ekklesia.gr/el/bills και τα δημοσιευμένα αποτελέσματα: https://ekklesia.gr/el/results. Οι δημόσιες εμφανίσεις υπόκεινται στους κανόνες ορατότητας και προστασίας μικρών ομάδων.",
+  "en": "I cannot verify live vote counts or the content of a specific bill from these fixed answers. See the current catalogue: https://ekklesia.gr/en/bills and published results: https://ekklesia.gr/en/results. Public displays remain subject to visibility and small-group privacy rules."
  }
 }

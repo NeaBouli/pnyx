@@ -251,6 +251,10 @@ def _select_fact_blocks(question: str) -> list[str]:
     if forum_route == "feedback":
         return ["contact"] if any(p.search(folded) for p in _FACT_KEYWORDS["contact"]) else []
     canonical_topic = _eka63_topic(question)
+    # Privacy/results canonicals have already run in ask_agent. Fixed answers
+    # cannot verify live catalogue facts or vote counts.
+    if any(pattern.search(folded) for pattern in _FACT_KEYWORDS["current_data"]):
+        return ["current_data"]
     scored = sorted(
         ((sum(bool(pattern.search(folded)) for pattern in patterns), topic)
          for topic, patterns in _FACT_KEYWORDS.items()
@@ -463,7 +467,7 @@ _RESULTS_EXPOSURE = re.compile(
     r"\b(?:see|view|show|visible|visibility|hidden|invisible|display\w*|"
     r"reveal\w*|anonymous|secret|public|zero(?:ed|s)?)\b|"
     r"\b(?:βλεπ\w*|δει|δουν|ορατ\w*|κρυφ\w*|εμφανιζ\w*|"
-    r"εμφανιστ\w*|φαινοντ\w*|μηδεν\w*)\b"
+    r"εμφανιστ\w*|φαινοντ\w*|μηδεν\w*|αποκρυπτ\w*|αποκρυφ\w*)\b"
 )
 _RESULTS_WINDOW = re.compile(
     r"\b(?:before|until)\s+(?:voting|the\s+poll)\s+(?:ends?|closes?)\b|"
@@ -895,16 +899,7 @@ def _canonical_response(question: str, lang: str) -> dict | None:
         )
 
     if "municipal" in q or "municipalities" in q or "diavgeia" in q or "δήμ" in q or "διαύγ" in q:
-        return resp(
-            "Η πλατφόρμα περιλαμβάνει και δημοτικό/περιφερειακό πεδίο μέσω "
-            "Διαύγειας: οι πολίτες μπορούν να βλέπουν σχετικές αποφάσεις και, "
-            "όπου η λειτουργία είναι ενεργή, να συμμετέχουν σε μη δεσμευτικές "
-            "ψηφοφορίες για τοπικά θέματα.",
-            "The platform includes municipal/regional scope through Diavgeia: "
-            "citizens can view relevant decisions and, where the feature is "
-            "active, participate in non-binding votes on local issues.",
-            "municipal",
-        )
+        return resp(_FACTS["local"]["el"], _FACTS["local"]["en"], "municipal")
 
     # Same broad match as before the #725 redesign (origin/main parity); only
     # app privacy-policy questions fall through to the FAQ path.
@@ -912,17 +907,7 @@ def _canonical_response(question: str, lang: str) -> dict | None:
         ("android" in q or "download" in q or "κατεβάζ" in q or "εφαρμογή" in q)
         and not _ANDROID_PRIVACY_POLICY.search(_privacy_match_text(question))
     ):
-        return resp(
-            "Η εφαρμογή Android διανέμεται μέσω των επίσημων καναλιών που "
-            "ανακοινώνει το ekklesia.gr, όπως η άμεση λήψη APK, F-Droid/IzzyOnDroid "
-            "ή Google Play όταν είναι διαθέσιμο. Χρησιμοποιείτε μόνο συνδέσμους "
-            "από το ekklesia.gr ή το επίσημο repository.",
-            "The Android app is distributed through official channels announced "
-            "by ekklesia.gr, such as direct APK download, F-Droid/IzzyOnDroid, "
-            "or Google Play when available. Use only links from ekklesia.gr or "
-            "the official repository.",
-            "android_download",
-        )
+        return resp(_FACTS["apps"]["el"], _FACTS["apps"]["en"], "android_download")
 
     if "change my vote" in q or "correct" in q or "vote twice" in q or "αλλάξ" in q or "διόρθ" in q:
         return resp(
